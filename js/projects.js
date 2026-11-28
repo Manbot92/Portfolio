@@ -98,7 +98,7 @@ const PROJECTS = {
     stages: {
       // Vista resumida (con poco texto). "etapa" = id del paso que abre la tarjeta.
       summary: {
-        cover: { file: '04-layout-alta-abierto.png', alt: 'Projects section after the redesign' },
+        cover: { file: '04-layout-alta-abierto.png?v=2', alt: 'Projects section after the redesign' },
         lead: { en: 'Redesign of a workflow and assets management platform.', es: 'Rediseño de una plataforma de gestión de flujos de trabajo y assets.' },
         role: { en: 'UX/UI design', es: 'Diseño UX/UI' },
         problem: {
@@ -121,7 +121,7 @@ const PROJECTS = {
         ],
         compare: {
           before: { file: '04-layout-antes-proyectos.png', alt: 'Projects section with the previous layout' },
-          after: { file: '04-layout-alta-abierto.png', alt: 'Projects section with the new layout' }
+          after: { file: '04-layout-alta-abierto.png?v=2', alt: 'Projects section with the new layout' }
         },
         takeaways: {
           en: ['One design system applied to the whole platform', 'A familiar structure, so people did not have to relearn it', 'Search and filters that adapt to each company and user'],
@@ -529,8 +529,10 @@ const PROJECTS = {
       // Vista resumida (con poco texto). "etapa" = id del paso que abre la tarjeta.
       summary: {
         "cover": {
-          "file": "06-release-layers.webp",
-          "alt": "DOQMIND Viewer, first release with the layers panel"
+          "demo": "viewer",
+          "file": "13-fondo-plano.webp",
+          "alt": "DOQMIND Viewer, final version",
+          "hint": { "en": "Final version. Open the side panel with the arrow and switch between its tabs.", "es": "Versión final. Abre el panel lateral con la flecha y cambia entre sus pestañas." }
         },
         "lead": {
           "en": "A collaborative online proofing tool built into the DOQMIND platform.",
@@ -1175,6 +1177,7 @@ const PROJECTS = {
             "alt": "Wireframe of My menus on mobile"
           },
           "after": {
+            "demo": "wonderFlujo",
             "file": "06-release-mobile-01-mis-menus.png",
             "alt": "My menus on mobile with the design system"
           },

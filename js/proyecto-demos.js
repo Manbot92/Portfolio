@@ -203,8 +203,8 @@
     var ruta = 'assets/projects/doqmind-platform/04-layout-alta-';
     return '<div class="dml">' +
       '<div class="dma-pantalla">' +
-        '<img class="dma-abierto" src="' + ruta + 'abierto.png" width="1785" height="1004" alt="Projects section with the side menu expanded">' +
-        '<img class="dma-cerrado" src="' + ruta + 'colapsado.png" width="1785" height="1004" alt="Projects section with the side menu collapsed">' +
+        '<img class="dma-abierto" src="' + ruta + 'abierto.png?v=2" width="1785" height="1004" alt="Projects section with the side menu expanded">' +
+        '<img class="dma-cerrado" src="' + ruta + 'colapsado.png?v=2" width="1785" height="1004" alt="Projects section with the side menu collapsed">' +
         '<button type="button" class="dma-flecha" data-dm-lateral aria-label="Toggle side menu"></button>' +
       '</div>' +
       '<button type="button" class="dml-control" data-dm-lateral aria-expanded="true">' +

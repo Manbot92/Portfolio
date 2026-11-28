@@ -134,7 +134,9 @@
         '<dl class="pv-res-datos"><div><dt>' + bi('Role', 'Rol') + '</dt><dd>' + t(s.role) + '</dd></div>' +
           '<div><dt>' + bi('Product', 'Producto') + '</dt><dd>' + meta.categoria + '</dd></div>' +
           '<div><dt>' + bi('Years', 'Años') + '</dt><dd>' + meta.anio + '</dd></div></dl>' +
-        img(s.cover.file, s.cover.alt, 'pv-res-imagen') +
+        (s.cover.demo && window.DEMOS_DOQMIND && window.DEMOS_DOQMIND[s.cover.demo]
+          ? window.DEMOS_DOQMIND[s.cover.demo]() + '<p class="pv-caption">' + t(s.cover.hint) + '</p>'
+          : img(s.cover.file, s.cover.alt, 'pv-res-imagen')) +
       '</section>' +
       '<section><h3>' + t(s.problemTitle || { en: 'The problem', es: 'El problema' }) + '</h3><p class="pv-res-problema">' + t(s.problem) + '</p></section>' +
       '<section><h3>' + t(s.compare.title || { en: 'Before and after', es: 'Antes y después' }) + '</h3>' +
@@ -143,7 +145,9 @@
           '<button type="button" data-dm-vista="1" aria-pressed="false">' + t((s.compare.labels || [])[1] || { en: 'After', es: 'Después' }) + '</button>' +
         '</div><div class="dmc-paneles">' +
           '<div class="dmc-panel is-visible">' + img(s.compare.before.file, s.compare.before.alt, 'dmc-antes') + '</div>' +
-          '<div class="dmc-panel">' + img(s.compare.after.file, s.compare.after.alt, 'dmc-antes') + '</div>' +
+          '<div class="dmc-panel">' + (s.compare.after.demo && window.DEMOS_DOQMIND && window.DEMOS_DOQMIND[s.compare.after.demo]
+            ? window.DEMOS_DOQMIND[s.compare.after.demo]()
+            : img(s.compare.after.file, s.compare.after.alt, 'dmc-antes')) + '</div>' +
         '</div></div>' +
       '</section>' +
       '<section><h3>' + t(s.cardsTitle || { en: 'What I did', es: 'Qué hice' }) + '</h3><ul class="pv-res-tarjetas">' + s.cards.map(function (c) {
