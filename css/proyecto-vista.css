@@ -661,3 +661,9 @@
 /* cuatro tarjetas: dos y dos */
 @media (min-width: 600px) { .pv-res-tarjetas:has(> li:first-child:nth-last-child(4)) { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 .pv-res-tarjetas img.is-entera { box-sizing: border-box; padding: 12px; object-fit: contain; object-position: center; background: #0e1626; }
+
+/* Aviso de proyecto en construcción, al final de la línea de tiempo */
+.pv-en-curso { flex: 0 0 auto; align-self: center; margin: 0 var(--space-3); padding: 8px 14px; border: 1px dashed var(--color-accent); border-radius: 999px; font-size: 0.8125rem; white-space: nowrap; }
+@media (min-width: 900px) { .pv-en-curso { align-self: stretch; margin: var(--space-5) 0 0; padding: var(--space-3); border-radius: 10px; line-height: 1.4; white-space: normal; } }
+.pv-res-ficha > img { display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: top left; background: #fff; }
+.pv-res-telefonos .pv-res-ficha > img { aspect-ratio: auto; }

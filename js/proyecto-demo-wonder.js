@@ -72,4 +72,28 @@
     Array.prototype.forEach.call(caja.querySelectorAll('.dmwm-paso'), function (p) { p.classList.toggle('is-visible', p.getAttribute('data-paso') === destino); });
     Array.prototype.forEach.call(caja.querySelectorAll('.dmwm-pie'), function (p) { p.classList.toggle('is-visible', p.getAttribute('data-pie') === destino); });
   });
+
+  // Praxico: demo corta de "registrar un procedimiento" (pantallas de 308 x 622).
+  // Usa las mismas piezas y el mismo clic que el flujo de Wonder Menu.
+  window.DEMOS_DOQMIND.praxicoFlujo = function () {
+    var ruta = 'assets/projects/praxico/';
+    var pasos = [
+      ['inicio', '03-corto-inicio', [[30, 150, 121, 90, 'formulario', 'Registrar procedimiento', true]],
+        'Press "Registrar procedimiento".', 'Toca "Registrar procedimiento".'],
+      ['formulario', '04-corto-formulario', [[31, 178, 256, 38, 'busqueda', 'Añadir procedimiento', true], [22, 52, 34, 34, 'inicio', 'Volver']],
+        'Press "Añadir procedimiento".', 'Toca "Añadir procedimiento".'],
+      ['busqueda', '05-corto-busqueda', [[28, 222, 256, 40, 'listo', '472001 Apendicostomía vía abierta', true], [236, 134, 56, 26, 'formulario', 'Cancelar']],
+        'Pick the procedure by its CUPS code.', 'Elige el procedimiento por su código CUPS.'],
+      ['listo', '04-corto-formulario', [[22, 52, 34, 34, 'inicio', 'Volver']],
+        'End of the short demo.', 'Fin de la demo corta.']
+    ];
+    return '<div class="dmwm"><div class="dmwm-telefono dmpx">' + pasos.map(function (p, i) {
+      return '<div class="dmwm-paso' + (i === 0 ? ' is-visible' : '') + '" data-paso="' + p[0] + '"><img src="' + ruta + p[1] + '.png" width="308" height="622" alt="Praxico: ' + p[0] + '">' +
+        p[2].map(function (a) {
+          return '<button type="button" class="dmwm-zona' + (a[6] ? ' is-accion' : '') + '" style="left:' + (a[0] / 3.08) + '%;top:' + (a[1] / 6.22) + '%;width:' + (a[2] / 3.08) + '%;height:' + (a[3] / 6.22) + '%" data-dmwm="' + a[4] + '" aria-label="' + a[5] + '"></button>';
+        }).join('') + '</div>';
+    }).join('') + '</div><p class="pv-caption" aria-live="polite">' + pasos.map(function (p, i) {
+      return '<span class="dmwm-pie' + (i === 0 ? ' is-visible' : '') + '" data-pie="' + p[0] + '">' + bi(p[3].replace(/"/g, '&quot;'), p[4].replace(/"/g, '&quot;')) + '</span>';
+    }).join('') + '</p><button type="button" class="dmwm-reinicio" data-dmwm="inicio">' + bi('Start again', 'Empezar de nuevo') + '</button></div>';
+  };
 })();

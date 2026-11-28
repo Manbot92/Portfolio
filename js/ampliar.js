@@ -8,11 +8,11 @@
   if (!window.HTMLDialogElement) return;
 
   // quedan fuera: miniaturas, iconos y las demos que ya responden al toque
-  var EXCLUIDAS = '.pv-mini, .dmf, .dmp, .dmx, .dmt, .dms, .dmr, .dml-pantalla, .pv-bt-hoja, .dm';
+  var EXCLUIDAS = '.pv-mini, .dmf, .dmp, .dmx, .dmt, .dms, .dmr, .dml-pantalla, .pv-bt-hoja, .dm, .dmw, .dmwm';
   var caja, imagen, marco, disparador;
 
   function sirve(img) {
-    return img.tagName === 'IMG' && img.closest('#pv-contenido') && !img.closest(EXCLUIDAS) && !img.closest('button, a');
+    return img.tagName === 'IMG' && img.closest('#pv-contenido, .pv-res') && !img.closest(EXCLUIDAS) && !img.closest('button, a');
   }
 
   function crear() {
@@ -68,7 +68,7 @@
 
   // las capturas se pueden enfocar con el teclado
   new MutationObserver(function () {
-    Array.prototype.forEach.call(document.querySelectorAll('#pv-contenido img:not([data-ampliar])'), function (img) {
+    Array.prototype.forEach.call(document.querySelectorAll('#pv-contenido img:not([data-ampliar]), .pv-res img:not([data-ampliar])'), function (img) {
       img.setAttribute('data-ampliar', '');
       if (sirve(img) && !img.classList.contains('dma-cerrado')) img.tabIndex = 0;
     });

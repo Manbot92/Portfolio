@@ -139,7 +139,10 @@
           : img(s.cover.file, s.cover.alt, 'pv-res-imagen')) +
       '</section>' +
       '<section><h3>' + t(s.problemTitle || { en: 'The problem', es: 'El problema' }) + '</h3><p class="pv-res-problema">' + t(s.problem) + '</p></section>' +
-      '<section><h3>' + t(s.compare.title || { en: 'Before and after', es: 'Antes y después' }) + '</h3>' +
+      (s.challenge ? '<section><h3>' + bi('Design challenge', 'Reto de diseño') + '</h3><p class="pv-res-problema">' + t(s.challenge) + '</p></section>' : '') +
+      (s.demo && window.DEMOS_DOQMIND && window.DEMOS_DOQMIND[s.demo.name]
+        ? '<section><h3>' + t(s.demo.title) + '</h3><div class="dmc-panel is-visible pv-res-demo">' + window.DEMOS_DOQMIND[s.demo.name]() + '</div></section>' : '') +
+      (s.compare ? '<section><h3>' + t(s.compare.title || { en: 'Before and after', es: 'Antes y después' }) + '</h3>' +
         '<div class="dmc' + (s.compare.mobile ? ' pv-res-movil' : '') + '"><div class="dmc-pestanas">' +
           '<button type="button" data-dm-vista="0" aria-pressed="true">' + t((s.compare.labels || [])[0] || { en: 'Before', es: 'Antes' }) + '</button>' +
           '<button type="button" data-dm-vista="1" aria-pressed="false">' + t((s.compare.labels || [])[1] || { en: 'After', es: 'Después' }) + '</button>' +
@@ -149,17 +152,24 @@
             ? window.DEMOS_DOQMIND[s.compare.after.demo]()
             : img(s.compare.after.file, s.compare.after.alt, 'dmc-antes')) + '</div>' +
         '</div></div>' +
-      '</section>' +
-      '<section><h3>' + t(s.cardsTitle || { en: 'What I did', es: 'Qué hice' }) + '</h3><ul class="pv-res-tarjetas">' + s.cards.map(function (c) {
-        return '<li><button type="button" data-etapa="' + c.etapa + '">' + img(c.file, '', c.contain ? 'is-entera' : '') +
-          '<strong>' + t(c.title) + '</strong><span>' + t(c.text) + '</span></button></li>';
+      '</section>' : '') +
+      '<section' + (s.phones ? ' class="pv-res-telefonos"' : '') + '><h3>' + t(s.cardsTitle || { en: 'What I did', es: 'Qué hice' }) + '</h3><ul class="pv-res-tarjetas">' + s.cards.map(function (c) {
+        // sin "etapa" la tarjeta no es un botón: no lleva a ningún lado
+        var abre = c.etapa ? '<button type="button" data-etapa="' + c.etapa + '">' : '<div class="pv-res-ficha">';
+        return '<li>' + abre + img(c.file, '', c.contain ? 'is-entera' : '') +
+          '<strong>' + t(c.title) + '</strong><span>' + t(c.text) + '</span>' + (c.etapa ? '</button>' : '</div>') + '</li>';
       }).join('') + '</ul>' +
-        '<p class="pv-res-tambien">' + bi('Also:', 'También:') + ' ' + s.also.map(function (a) {
+        (s.also ? '<p class="pv-res-tambien">' + bi('Also:', 'También:') + ' ' + s.also.map(function (a) {
           return '<button type="button" data-etapa="' + a.etapa + '">' + t(a.title) + '</button>';
-        }).join('') + '</p></section>' +
-      '<section><h3>' + bi('Key takeaways', 'En resumen') + '</h3><ul class="pv-res-claves">' + s.takeaways.en.map(function (x, k) {
+        }).join('') + '</p>' : '') + '</section>' +
+      // stages.summary.moreCards: un segundo grupo de pantallas (solo para ver)
+      (s.moreCards ? '<section><h3>' + t(s.moreTitle) + '</h3><ul class="pv-res-tarjetas">' + s.moreCards.map(function (c) {
+        return '<li><div class="pv-res-ficha">' + img(c.file, c.title.en) + '<strong>' + t(c.title) + '</strong><span>' + t(c.text) + '</span></div></li>';
+      }).join('') + '</ul></section>' : '') +
+      (s.takeaways ? '<section><h3>' + bi('Key takeaways', 'En resumen') + '</h3><ul class="pv-res-claves">' + s.takeaways.en.map(function (x, k) {
         return '<li>' + bi(x, s.takeaways.es[k]) + '</li>';
-      }).join('') + '</ul></section></div>';
+      }).join('') + '</ul></section>' : '') +
+      (s.note ? '<p class="pv-res-nota">' + t(s.note) + '</p>' : '') + '</div>';
   }
 
   // Que el Tab no se escape a la página que está detrás
@@ -186,7 +196,7 @@
     });
     if (desc) {
       h += secciones.length
-        ? '<section class="pv-bloque"><h4 class="pv-bloque-titulo">' + bi('My role', 'Mi rol') + '</h4><p>' + desc + '</p></section>'
+        ? '<section class="pv-bloque"><h4 class="pv-bloque-titulo">' + (r.descTitle ? bi(r.descTitle.en, r.descTitle.es) : bi('My role', 'Mi rol')) + '</h4><p>' + desc + '</p></section>'
         : '<p>' + desc + '</p>';
     }
     return h;
@@ -744,10 +754,13 @@
     carpetaActual = datos.folder; // las galerías arman la ruta con esta carpeta
 
     dibujarLista();
+    // stages.ongoing: aviso bajo la lista de pasos (el proyecto sigue)
+    var sigue = datos.stages.ongoing;
+    if (sigue) refs.lista.insertAdjacentHTML('beforeend', '<li class="pv-en-curso">' + bi(sigue.en, sigue.es) + '</li>');
     irAEtapa(0, 'inicial');
 
     var resumen = datos.stages.summary;
-    refs.modos.hidden = !resumen;
+    refs.modos.hidden = !resumen || !!resumen.only;
     refs.resumen.innerHTML = resumen ? htmlVistaResumen(resumen, datos.folder, { categoria: refs.categoria.innerHTML, anio: refs.anio.innerHTML }) : '';
     refs.resumen.scrollTop = 0;
     ponerModo(resumen ? 'resumen' : 'completo');

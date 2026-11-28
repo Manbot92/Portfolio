@@ -1054,15 +1054,37 @@ const PROJECTS = {
      un procedimiento; luego el listado, la selección para el reporte y el menú. */
   'praxico': {
     folder: 'assets/projects/praxico/',
-    stages: {},
+    // Producto en desarrollo: solo se publica la versión corta, a propósito.
+    stages: {
+      summary: {
+        only: true,      // sin el selector "Caso completo"
+        phones: true,    // las imágenes son pantallas de celular
+        cover: { file: '00-portada.jpg', alt: 'Praxico on a phone' },
+        lead: { en: 'A logbook for the surgical procedures that surgeons perform.', es: 'Una bitácora de los procedimientos quirúrgicos que hacen los cirujanos.' },
+        role: { en: 'Own product · UX/UI design', es: 'Producto propio · Diseño UX/UI' },
+        problem: {
+          en: 'Surgeons are paid for each procedure, often more than two months later. With three or four surgeries a day, it is very easy to lose track and hard to be sure nothing is missing.',
+          es: 'A los cirujanos les pagan cada procedimiento, muchas veces más de dos meses después. Con tres o cuatro cirugías al día, es muy fácil perder la trazabilidad y difícil estar seguros de que no falta nada.'
+        },
+        challenge: { en: 'Make logging a procedure quick enough to do it every day.', es: 'Que registrar un procedimiento sea tan rápido que se pueda hacer todos los días.' },
+        demo: { name: 'praxicoFlujo', title: { en: 'Log a procedure', es: 'Registrar un procedimiento' } },
+        cardsTitle: { en: 'Design decisions', es: 'Decisiones de diseño' },
+        cards: [
+          { file: '03-corto-inicio.png', title: { en: 'Start with the action', es: 'Empezar por la acción' }, text: { en: 'Logging is the first thing on the home screen', es: 'Registrar es lo primero en el inicio' } },
+          { file: '04-corto-formulario.png', title: { en: 'One-tap choices', es: 'Opciones de un toque' }, text: { en: 'Date and payment type without opening menus', es: 'Fecha y tipo de pago sin abrir menús' } },
+          { file: '05-corto-busqueda.png', title: { en: 'Search by CUPS', es: 'Buscar por CUPS' }, text: { en: 'Type and pick, with the official code in view', es: 'Escribir y elegir, con el código oficial a la vista' } }
+        ],
+        note: { en: 'Product in development. More detail available in an interview.', es: 'Producto en desarrollo. Más detalle disponible en entrevista.' }
+      }
+    },
     images: [
       { file: '01-mobile-inicio-nuevo-procedimiento.jpg',      caption: 'Mobile — home, new procedure form and procedure search' },
       { file: '02-mobile-mis-procedimientos-reporte-menu.jpg', caption: 'Mobile — procedures list, report selection and menu' },
     ]
   },
 
-  'marcacion-en-linea': {
-    folder: 'assets/projects/marcacion-en-linea/',
+  'centinela-rondas': {
+    folder: 'assets/projects/centinela-rondas/',
     stages: {},
     images: [
       { file: '01.jpg', caption: 'Mobile — home, pre-round check and round in progress' },
@@ -1073,9 +1095,40 @@ const PROJECTS = {
 
   /* El orden de esta lista es el orden del carrusel. Para reordenarlo,
      mové las líneas de lugar (no hace falta renombrar los archivos). */
-  'omega-security': {
-    folder: 'assets/projects/omega-security/',
-    stages: {},
+  'centinela-porteria': {
+    folder: 'assets/projects/centinela-porteria/',
+    stages: {
+      // Versión corta: lo suficiente para mostrar el proyecto (cliente con nombre ficticio)
+      summary: {
+        only: true,
+        cover: { file: '00-portada.jpg', alt: 'Centinela Portería on a front desk screen' },
+        lead: { en: 'A redesign to make the front desk of a building fast again.', es: 'Un rediseño para que la portería de un edificio vuelva a ser ágil.' },
+        role: { en: 'UX/UI design · field research', es: 'Diseño UX/UI · investigación de campo' },
+        problem: {
+          en: 'The old web app worked and its requirements were clear, but it was not built around the doormen who used it. Registering entries, creating residents and authorising access took too long, and at peak hours people queued at the front desk.',
+          es: 'La web app anterior funcionaba y sus requerimientos eran claros, pero no estaba pensada para los porteros que la usaban. Registrar ingresos, crear residentes y autorizar accesos tardaba demasiado, y en horas pico la gente hacía fila en la portería.'
+        },
+        challenge: {
+          en: 'Make the platform easy and quick to operate, so security steps do not become a wait.',
+          es: 'Que la plataforma fuera fácil y rápida de manejar, para que los pasos de seguridad no se volvieran una espera.'
+        },
+        cardsTitle: { en: 'Faster at the front desk', es: 'Más rápido en la portería' },
+        cards: [
+          { file: '10-busqueda-rapida.jpg', title: { en: 'Quick search', es: 'Búsqueda rápida' }, text: { en: 'Find a resident or a plate from any screen', es: 'Encontrar un residente o una placa desde cualquier pantalla' } },
+          { file: '04-ingreso-visitante-formulario.jpg', title: { en: 'Visitor entry', es: 'Ingreso de visitantes' }, text: { en: 'A side panel with ID reader, without leaving the home screen', es: 'Un panel lateral con lectora de cédula, sin salir del inicio' } },
+          { file: '06-ingreso-vehicular-manual.jpg', title: { en: 'Vehicle entry', es: 'Ingreso vehicular' }, text: { en: 'Type part of the plate and register in one tap', es: 'Escribir parte de la placa y registrar con un toque' } },
+          { file: '01-menu-navegacion.jpg', title: { en: 'Everything at hand', es: 'Todo a la mano' }, text: { en: 'Frequent actions always visible in the side menu', es: 'Las acciones frecuentes siempre visibles en el menú lateral' } }
+        ],
+        // segundo grupo de pantallas
+        moreTitle: { en: 'Control and records', es: 'Seguimiento y registro' },
+        moreCards: [
+          { file: '02-ingresos-salidas-visitantes.jpg', title: { en: 'Entries and exits', es: 'Ingresos y salidas' }, text: { en: 'Who is still inside, at a glance', es: 'Quién sigue adentro, a simple vista' } },
+          { file: '08-correspondencia-entregada.jpg', title: { en: 'Mail and parcels', es: 'Correspondencia' }, text: { en: 'What is at the front desk and what was delivered', es: 'Lo que está en portería y lo entregado' } },
+          { file: '11-minutas.jpg', title: { en: 'Logbook', es: 'Minutas' }, text: { en: 'Records of events, reviewed or pending', es: 'Novedades registradas, revisadas o pendientes' } }
+        ],
+        note: { en: 'The client name, brand and data shown were changed for confidentiality.', es: 'El nombre del cliente, la marca y los datos que se muestran fueron cambiados por confidencialidad.' }
+      }
+    },
     images: [
       { file: '01-menu-navegacion.jpg',              caption: 'Navigation menu and sections' },
       { file: '02-ingresos-salidas-visitantes.jpg',  caption: 'Entries and exits — visitors' },
@@ -1135,8 +1188,11 @@ const PROJECTS = {
   'wonder-menu': {
     folder: 'assets/projects/wonder-menu/',
     stages: {
+      // aviso al final de la línea de tiempo
+      ongoing: { en: 'Work in progress: new features are being built.', es: 'En construcción: se están desarrollando nuevas features.' },
       // Vista resumida (con poco texto). "etapa" = id del paso que abre la tarjeta.
       summary: {
+        "note": { en: 'Work in progress: new features are being built.', es: 'En construcción: se están desarrollando nuevas features.' },
         "cover": {
           "file": "06-release-desktop-01-mis-menus.png",
           "alt": "Wonder Menu, My menus on desktop"
@@ -1245,13 +1301,11 @@ const PROJECTS = {
         "takeaways": {
           "en": [
             "Designed from zero as my own product",
-            "A design system in three layers, ready for each restaurant brand",
-            "Next: AI-assisted menu creation, reservations and customer loyalty"
+            "A design system in three layers, ready for each restaurant brand"
           ],
           "es": [
             "Diseñado desde cero como producto propio",
-            "Un design system en tres capas, listo para la marca de cada restaurante",
-            "Lo que sigue: creación de cartas con IA, reservas y fidelización"
+            "Un design system en tres capas, listo para la marca de cada restaurante"
           ]
         }
       },
@@ -1410,12 +1464,6 @@ const PROJECTS = {
         }
       },
       // Próximamente: cada una es un paso más (texto, sections e images).
-      // Quitar "disabled: true" para que se pueda abrir.
-      upcoming: [
-        { id: 'creacion-ia', disabled: true, title: { en: 'AI-assisted menu creation', es: 'Creación de carta asistida por IA' }, text: { en: 'Content in progress.', es: 'Contenido en preparación.' } },
-        { id: 'reservas', disabled: true, title: { en: 'Reservations', es: 'Reservas' }, text: { en: 'Content in progress.', es: 'Contenido en preparación.' } },
-        { id: 'fidelizacion', disabled: true, title: { en: 'Customer loyalty', es: 'Fidelización de clientes' }, text: { en: 'Content in progress.', es: 'Contenido en preparación.' } }
-      ],
       // Wireframes en mockups de dispositivo, con toggle (devices)
       wireframes: {
         text: {
