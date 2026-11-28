@@ -1,0 +1,36 @@
+/* ============================================================
+   AJUSTES DE CELULAR (hasta 599px) para la vista de proyecto
+   ============================================================ */
+@media (max-width: 599px) {
+  /* cabecera compacta: nombre y X en la misma fila. "Volver" se oculta
+     porque la X hace lo mismo */
+  .pv-top { align-items: center; gap: var(--space-3); padding: var(--space-3) var(--space-5); }
+  .pv-top .pv-izq { flex: 1 1 0; }
+  .pv-top .pv-volver, .pv-top .pv-subtitulo { display: none; }
+  .pv-top .pv-modos { order: 3; }
+
+  /* Las demos de pantallas de escritorio no se encogen hasta ser ilegibles:
+     conservan un tamaño leíble y se recorren deslizando de lado */
+  .dmci-marco, .dmx-marco, .dmf-marco, .dml-pantalla, .dmw, .dmt-marco, .dms-pantalla, .dmr-marco, .dmp, .dmwm-telefono.is-web { overflow-x: auto; overscroll-behavior-x: contain; }
+  .dmci-marco:not(:fullscreen) .dmci-pantalla { --u: calc(900px / 1785); }
+  .dmx-marco:not(:fullscreen) .dmx-pantalla { --u: calc(900px / 1549); }
+  .dmf .dmf-lienzo { --u: calc(900px / 1785); }
+  .dmf.is-zoom .dmf-lienzo { --u: calc(720px / 1120); }
+  .dml-pantalla > * { --u: calc(800px / 1785); width: 800px; }
+  .dmw .dmw-pantalla { --u: calc(800px / 1512); }
+  .dmt .dmt-pantalla { --u: calc(800px / 1785); }
+  .dms-lista, .dms-modal { width: 760px; }
+  .dms-modal { right: auto; }
+  .dmr-vista { width: 760px; }
+  .dmp .dmp-lienzo { --u: calc(760px / 1420); width: 760px; }
+  .dmwm-telefono.is-web .dmwm-paso { width: 760px; }
+
+  /* pista para saber que hay más hacia el lado */
+  .dmci::before, .dmx::before, .dmf::before, .dml::before, .dmw::before, .dmt::before, .dms::before, .dmr::before, .dmp::before, .dmwm:has(.is-web)::before {
+    content: "\2194  Swipe sideways to see the whole screen"; display: block; margin-bottom: 8px; font-size: 0.75rem; color: var(--color-muted);
+  }
+  :root[lang="es"] .dmci::before, :root[lang="es"] .dmx::before, :root[lang="es"] .dmf::before, :root[lang="es"] .dml::before, :root[lang="es"] .dmw::before, :root[lang="es"] .dmt::before, :root[lang="es"] .dms::before, :root[lang="es"] .dmr::before, :root[lang="es"] .dmp::before, :root[lang="es"] .dmwm:has(.is-web)::before {
+    content: "\2194  Desliza de lado para ver toda la pantalla";
+  }
+  .dma-pantalla ~ *::before, .dml:has(.dma-pantalla)::before { content: none !important; }
+}
