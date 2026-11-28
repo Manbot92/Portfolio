@@ -836,6 +836,7 @@ html[data-idioma="es"] body [lang="en"] { display: none; }
   display: flex;
   flex-wrap: wrap;
   gap: 24px 40px;
+  align-items: flex-end;
 }
 
 .hero-categorias a {
@@ -872,6 +873,23 @@ html[data-idioma="es"] body [lang="en"] { display: none; }
 }
 
 .hero-categoria-num::before { content: "#"; }
+
+/* UX/UI es la categoría principal del portfolio: más grande que las
+   demás en la fila (título y descripción más grandes, más ancho). */
+.hero-categorias a.hero-categoria-principal {
+  max-width: 400px;
+  gap: var(--space-3);
+}
+.hero-categoria-principal .hero-categoria-titulo {
+  font-size: clamp(1.5rem, 2.4vw, 2.25rem);
+  font-weight: var(--weight-bold);
+  line-height: 1.1;
+}
+.hero-categoria-principal .hero-categoria-desc {
+  font-size: 1rem;
+  line-height: 1.4;
+  color: var(--color-hero-texto);
+}
 
 /* --- Botón violeta "Featured projects" --- */
 .btn-primary {
@@ -1817,6 +1835,19 @@ html[data-idioma="es"] body [lang="en"] { display: none; }
 
 .recientes-carrusel.arrastrando { cursor: grabbing; }
 
+.recientes-item[hidden] { display: none; }
+
+/* Toggle de categoría del carrusel: centrado, y en celular las 3
+   opciones pasan a varias líneas en vez de desbordar. */
+.categoria-tabs.recientes-tabs {
+  flex-wrap: wrap;
+  justify-content: center;
+  width: max-content;
+  max-width: calc(100% - var(--space-5) * 2);
+  margin: 0 auto 48px;
+}
+.recientes-tabs .categoria-tab { min-height: 44px; }
+
 .recientes-pista {
   display: flex;
   gap: 28px;
@@ -2280,3 +2311,115 @@ html[data-idioma="es"] body [lang="en"] { display: none; }
 
 /* La flecha del botón apunta a la derecha, no hacia abajo */
 .contacto-enviar .btn-icon img { transform: rotate(90deg); }
+
+/* --- Botones del hero: "Ver proyectos" (principal) + "Currículum"
+   (secundario), lado a lado; en celular pasan a otra línea. --- */
+.hero-acciones {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+  margin-top: 48px;
+}
+.hero-acciones .btn-primary,
+.hero-acciones .btn-secundario.hero-cv { margin-top: 0; }
+
+/* Intro sin foto ni degradado de color: deja ver el fondo de estrellas
+   (canvas) de toda la página. Se usa en ux-ui.html. */
+.pagina-intro.pagina-intro-estrellas { background-color: transparent; }
+.pagina-intro.pagina-intro-estrellas::before,
+.pagina-intro.pagina-intro-estrellas::after { display: none; }
+
+/* --- Fila de especialidades de la página de UX/UI (bajo el subtítulo):
+   chips con borde fino y forma de píldora. Al pasar el mouse se
+   levantan y se rellenan con el acento; al hacer clic (aria-expanded)
+   se quedan rellenos y despliegan su lista debajo (js/fortalezas.js).
+   Solo un panel abierto a la vez. --- */
+.pagina-fortalezas {
+  width: 100%;
+  margin-top: 64px;
+  padding-top: 32px;
+  border-top: 1px solid var(--color-border-soft);
+}
+
+.fortalezas-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  list-style: none;
+}
+
+.fortaleza-chip {
+  padding: 10px 20px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-pill);
+  background: none;
+  font-family: var(--font-display);
+  font-weight: var(--weight-semibold);
+  font-size: clamp(0.875rem, 1.2vw, 1rem);
+  line-height: 1.2;
+  color: var(--color-ink);
+  cursor: pointer;
+  transition: transform 0.2s ease, background-color 0.2s ease,
+              border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.fortaleza-chip:hover,
+.fortaleza-chip[aria-expanded="true"] {
+  background-color: var(--color-accent);
+  border-color: var(--color-accent);
+  color: var(--color-white);
+}
+
+.fortaleza-chip:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 20px -6px color-mix(in srgb, var(--color-accent) 60%, transparent);
+}
+
+.fortaleza-chip:active { transform: translateY(0) scale(0.97); }
+
+.fortaleza-chip:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 3px;
+}
+
+/* Panel desplegable: se anima el alto con grid (0fr -> 1fr) */
+.fortaleza-panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  visibility: hidden;
+  transition: grid-template-rows 0.35s ease, visibility 0s linear 0.35s;
+}
+
+.fortaleza-panel.is-abierto {
+  grid-template-rows: 1fr;
+  visibility: visible;
+  transition: grid-template-rows 0.35s ease, visibility 0s;
+}
+
+.fortaleza-panel-interior { overflow: hidden; min-height: 0; }
+
+.fortaleza-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  padding-top: var(--space-5);
+  list-style: none;
+}
+
+.fortaleza-tags li {
+  padding: 6px 14px;
+  border-radius: var(--radius-pill);
+  background-color: rgba(255, 255, 255, 0.06);
+  border: 1px solid var(--color-border-soft);
+  font-family: var(--font-ui);
+  font-size: 0.875rem;
+  color: var(--color-modal-desc);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fortaleza-chip,
+  .fortaleza-panel,
+  .fortaleza-panel.is-abierto { transition: none; }
+  .fortaleza-chip:hover { transform: none; }
+}

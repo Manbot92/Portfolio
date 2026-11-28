@@ -1,0 +1,18 @@
+<svg width="160" height="74" viewBox="0 0 160 74" fill="none" xmlns="http://www.w3.org/2000/svg">
+
+<g id="Interruptor">
+<g id="Estado=Apagado">
+<g id="Pista">
+<rect x="24.5" y="24.5" width="43" height="25" rx="12.5" fill="#121A2B"/>
+<rect x="24.5" y="24.5" width="43" height="25" rx="12.5" stroke="#1F4171"/>
+</g>
+<circle id="Perilla" cx="37" cy="37" r="10" fill="#C4CDDA"/>
+</g>
+<g id="Estado=Encendido">
+<g id="Pista_2">
+<rect x="92" y="24" width="44" height="26" rx="13" fill="#5A8ED8"/>
+</g>
+<circle id="Perilla_2" cx="123" cy="37" r="10" fill="#0E1626"/>
+</g>
+</g>
+</svg>

@@ -1,0 +1,663 @@
+/* ============================================================
+   VISTA DE PROYECTO A PANTALLA COMPLETA (UX/UI)
+   Estructura (la arma js/proyecto-vista.js):
+     .pv ........... capa a pantalla completa
+       .pv-top ..... nombre del proyecto + cerrar
+       .pv-cuerpo .. etapas (izquierda / arriba en celular) + contenido
+   ============================================================ */
+
+.pv {
+  position: fixed;
+  inset: 0;
+  z-index: 1100;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--color-bg);
+  color: var(--color-ink);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(16px);
+  transition: opacity 0.3s ease, transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), visibility 0.3s;
+}
+
+.pv.is-abierto { opacity: 1; visibility: visible; transform: none; }
+.pv[hidden] { display: none; }
+
+/* --- Barra superior --- */
+.pv-top {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-5);
+  padding: var(--space-5);
+  border-bottom: 1px solid var(--color-border-soft);
+}
+
+.pv-meta {
+  display: flex;
+  gap: var(--space-3);
+  font-family: var(--font-ui);
+  font-size: 0.8125rem;
+  color: var(--color-muted);
+}
+.pv-meta span:empty { display: none; }
+.pv-meta span + span::before { content: "·"; margin-right: var(--space-3); }
+
+.pv-titulo {
+  font-family: var(--font-display);
+  font-weight: var(--weight-bold);
+  font-size: clamp(1.25rem, 2.4vw, 1.875rem);
+  line-height: 1.15;
+}
+
+.pv-subtitulo {
+  margin-top: 4px;
+  font-family: var(--font-ui);
+  font-size: 0.875rem;
+  color: var(--color-muted);
+}
+.pv-subtitulo:empty { display: none; }
+
+.pv-cerrar {
+  flex: 0 0 auto;
+  width: 44px;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--color-border);
+  border-radius: 50%;
+  background: none;
+  color: var(--color-ink);
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+.pv-cerrar:hover { background-color: var(--color-accent); border-color: var(--color-accent); }
+
+/* --- Cuerpo: etapas + contenido --- */
+.pv-cuerpo {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Celular: etapas como una tira horizontal arriba, con scroll de lado */
+.pv-etapas {
+  flex: 0 0 auto;
+  overflow-x: auto;
+  border-bottom: 1px solid var(--color-border-soft);
+  scrollbar-width: none;
+}
+.pv-etapas::-webkit-scrollbar { display: none; }
+
+.pv-lista {
+  display: flex;
+  gap: var(--space-2);
+  width: max-content;
+  padding: var(--space-3) var(--space-5);
+  list-style: none;
+}
+
+.pv-etapa {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: 44px;
+  padding: 0 var(--space-5) 0 var(--space-2);
+  border: 1px solid var(--color-border-soft);
+  border-radius: var(--radius-pill);
+  background: none;
+  font-family: var(--font-ui);
+  font-size: 0.875rem;
+  color: var(--color-muted);
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.pv-etapa-num {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 1px solid var(--color-border);
+  font-family: var(--font-display);
+  font-weight: var(--weight-bold);
+  font-size: 0.75rem;
+}
+
+.pv-etapa:hover { color: var(--color-ink); border-color: var(--color-border); }
+
+.pv-etapa.is-activa {
+  background-color: var(--color-accent);
+  border-color: var(--color-accent);
+  color: var(--color-white);
+}
+.pv-etapa.is-activa .pv-etapa-num { border-color: rgba(255, 255, 255, 0.7); }
+
+.pv-etapa:focus-visible,
+.pv-nav:focus-visible,
+.pv-mini:focus-visible,
+.pv-pie-btn:focus-visible,
+.pv-cerrar:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 2px; }
+
+/* Contenido de la etapa */
+.pv-contenido {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  padding: var(--space-5);
+  outline: none;
+}
+
+.pv-etapa-contenido {
+  max-width: 1100px;
+  margin: 0 auto;
+  animation: pv-entra 0.35s ease both;
+}
+
+@keyframes pv-entra {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: none; }
+}
+
+.pv-kicker {
+  font-family: var(--font-display);
+  font-weight: var(--weight-bold);
+  font-size: 0.8125rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--color-accent);
+}
+
+.pv-etapa-titulo {
+  margin: var(--space-2) 0 var(--space-5);
+  font-family: var(--font-display);
+  font-weight: var(--weight-bold);
+  font-size: clamp(1.5rem, 3.2vw, 2.5rem);
+  line-height: 1.1;
+}
+
+.pv-texto {
+  max-width: 68ch;
+  margin-bottom: var(--space-5);
+  font-family: var(--font-body);
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  color: var(--color-modal-desc);
+}
+.pv-texto p { margin: 0; }
+
+/* Bloques del Resumen (La compañía / Qué hace / El producto / Mi rol) */
+.pv-bloque { max-width: 68ch; margin-bottom: var(--space-5); }
+.pv-bloque p { margin: 0; }
+.pv-bloque-titulo {
+  margin-bottom: var(--space-2);
+  font-family: var(--font-display);
+  font-weight: var(--weight-bold);
+  font-size: 0.9375rem;
+  color: var(--color-ink);
+}
+
+/* Galería de la etapa */
+.pv-visor {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  max-height: 68vh;
+  width: 100%;
+  border-radius: var(--radius-media);
+  background-color: #000;
+  overflow: hidden;
+  border: 1px solid var(--color-border-soft);
+}
+
+.pv-visor-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.pv-nav {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 44px;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  border-radius: 50%;
+  background-color: rgba(0, 0, 0, 0.55);
+  color: var(--color-white);
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+.pv-nav:hover { background-color: var(--color-accent); }
+.pv-nav-ant { left: 12px; }
+.pv-nav-sig { right: 12px; }
+
+.pv-contador {
+  position: absolute;
+  left: 50%;
+  bottom: 12px;
+  transform: translateX(-50%);
+  padding: 4px 12px;
+  border-radius: var(--radius-pill);
+  background-color: rgba(0, 0, 0, 0.55);
+  font-family: var(--font-ui);
+  font-size: 0.75rem;
+  color: var(--color-white);
+}
+
+.pv-caption {
+  margin-top: var(--space-3);
+  font-family: var(--font-ui);
+  font-size: 0.875rem;
+  color: #696969;
+}
+.pv-caption:empty { display: none; }
+
+.pv-miniaturas {
+  display: flex;
+  gap: var(--space-2);
+  margin-top: var(--space-3);
+  padding-bottom: var(--space-2);
+  overflow-x: auto;
+}
+
+.pv-mini {
+  flex: 0 0 auto;
+  width: 96px;
+  aspect-ratio: 16 / 10;
+  padding: 0;
+  border: 2px solid transparent;
+  border-radius: 8px;
+  overflow: hidden;
+  background: #000;
+  opacity: 0.55;
+  cursor: pointer;
+  transition: opacity 0.2s ease, border-color 0.2s ease;
+}
+.pv-mini img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.pv-mini:hover { opacity: 0.9; }
+.pv-mini.is-activa { opacity: 1; border-color: var(--color-accent); }
+
+/* Pie: etapa anterior / siguiente */
+.pv-pie {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-3);
+  margin-top: var(--space-10);
+  padding-top: var(--space-5);
+  border-top: 1px solid var(--color-border-soft);
+}
+
+.pv-pie-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: 44px;
+  padding: 0 var(--space-5);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-pill);
+  background: none;
+  font-family: var(--font-display);
+  font-weight: var(--weight-semibold);
+  font-size: 0.875rem;
+  color: var(--color-ink);
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+.pv-pie-btn:hover { background-color: var(--color-accent); border-color: var(--color-accent); }
+.pv-pie-sig { margin-left: auto; }
+
+/* --- Desktop: etapas en columna a la izquierda, con línea de tiempo --- */
+@media (min-width: 900px) {
+  .pv-top { padding: var(--space-5) var(--space-10); }
+
+  .pv-cuerpo { flex-direction: row; }
+
+  .pv-etapas {
+    flex: 0 0 300px;
+    overflow-x: visible;
+    overflow-y: auto;
+    border-bottom: none;
+    border-right: 1px solid var(--color-border-soft);
+  }
+
+  .pv-lista {
+    flex-direction: column;
+    gap: 0;
+    width: auto;
+    padding: var(--space-5) var(--space-5) var(--space-5) var(--space-10);
+  }
+
+  .pv-etapa-item { position: relative; padding-bottom: var(--space-3); }
+
+  /* línea vertical que une las etapas */
+  .pv-etapa-item:not(:last-child)::before {
+    content: "";
+    position: absolute;
+    left: 14px;
+    top: 36px;
+    bottom: -4px;
+    width: 1px;
+    background-color: var(--color-border-soft);
+  }
+
+  .pv-etapa {
+    width: 100%;
+    border: none;
+    padding: 4px var(--space-2) 4px 0;
+    white-space: normal;
+    text-align: left;
+    background: none;
+  }
+
+  .pv-etapa.is-activa { background: none; color: var(--color-ink); }
+  .pv-etapa.is-activa .pv-etapa-num {
+    background-color: var(--color-accent);
+    border-color: var(--color-accent);
+    color: var(--color-white);
+  }
+
+  .pv-contenido { padding: var(--space-10); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pv, .pv-etapa-contenido { transition: none; animation: none; }
+}
+
+/* --- Etiqueta de grupo en la lista de etapas ("Iniciativas") --- */
+.pv-grupo {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 var(--space-3);
+  font-family: var(--font-display);
+  font-weight: var(--weight-bold);
+  font-size: 0.6875rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-muted);
+  white-space: nowrap;
+}
+
+@media (min-width: 900px) {
+  .pv-grupo { min-height: 0; padding: var(--space-5) 0 var(--space-3); }
+}
+
+/* --- Requerimientos (lista) y bloques de iniciativa --- */
+.pv-lista-req { margin: 0; padding-left: 1.3em; list-style: disc; }
+.pv-lista-req li::marker { color: var(--color-accent); }
+.pv-lista-req li { margin-bottom: var(--space-2); line-height: 1.5; }
+.pv-bloque:has(.pv-lista-req) { margin-bottom: var(--space-10); }
+.pv-bloque .pv-galeria { margin-top: var(--space-5); max-width: none; }
+.pv-bloque:has(.pv-galeria) { max-width: none; }
+.pv-bloque:has(.pv-galeria) > p,
+.pv-bloque:has(.pv-galeria) > ul { max-width: 68ch; }
+
+/* --- Evolución: línea de tiempo --- */
+.pv-hitos { list-style: none; margin: 0; padding: 0; max-width: 68ch; }
+.pv-hito {
+  display: grid;
+  grid-template-columns: 110px 1fr;
+  gap: var(--space-5);
+  padding: var(--space-5) 0;
+  border-top: 1px solid var(--color-border-soft);
+}
+.pv-hito-fecha {
+  font-family: var(--font-display);
+  font-weight: var(--weight-bold);
+  font-size: 0.9375rem;
+  color: var(--color-accent);
+}
+.pv-hito-titulo {
+  margin-bottom: var(--space-2);
+  font-family: var(--font-display);
+  font-weight: var(--weight-bold);
+  font-size: 1.0625rem;
+}
+.pv-hito p { margin: 0; font-family: var(--font-body); line-height: 1.6; color: var(--color-modal-desc); }
+@media (max-width: 599px) { .pv-hito { grid-template-columns: 1fr; gap: var(--space-2); } }
+
+/* --- Figura (diagrama) a todo el ancho; en celular scrollea de lado
+   para que el texto del diagrama siga siendo legible --- */
+.pv-figura { margin: 0 0 var(--space-5); }
+.pv-figura-marco {
+  overflow-x: auto;
+  border-radius: var(--radius-media);
+  border: 1px solid var(--color-border-soft);
+  background-color: #0e0e12;
+}
+.pv-figura img { display: block; width: 100%; min-width: 760px; height: auto; }
+/* --- Tokens del design system (etapa "Diseño UI y sistema") --- */
+.pv-tokens { display: grid; gap: var(--space-10); margin-bottom: var(--space-10); }
+.pv-tokens ul { list-style: none; margin: 0; padding: 0; }
+.pv-tokens code { font-family: Consolas, monospace; font-size: 0.75rem; color: var(--color-muted); }
+.pv-token-grupo { margin: var(--space-3) 0 var(--space-2); font-size: 0.8125rem; color: var(--color-modal-desc); }
+.pv-colores { display: grid; grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: var(--space-3); }
+.pv-colores li { display: flex; flex-direction: column; gap: 3px; font-size: 0.8125rem; }
+.pv-color { display: block; height: 56px; border-radius: 8px; border: 1px solid var(--color-border-soft); }
+.pv-tipos li {
+  display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: var(--space-3);
+  padding: var(--space-3) 0; border-top: 1px solid var(--color-border-soft);
+  font-family: Roboto, var(--font-body); letter-spacing: 0.1px;
+}
+
+.pv-medidas { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3); padding: var(--space-2) 0; font-size: 0.875rem; }
+.pv-medidas > span { min-width: 90px; }
+.pv-medidas code { padding: 4px 10px; border: 1px solid var(--color-border-soft); border-radius: 4px; color: var(--color-ink); }
+
+/* --- Ritmo vertical único para el texto de las etapas: mismo
+   interlineado (1.6) en párrafos y listas, y misma separación entre
+   secciones. --- */
+.pv-bloque p,
+.pv-lista-req li { line-height: 1.6; }
+.pv-lista-req li { margin-bottom: 0; }
+.pv-bloque,
+.pv-bloque:has(.pv-lista-req),
+.pv-etapa-contenido > p.pv-texto { margin-bottom: var(--space-10); }
+.pv-texto .pv-bloque:last-child { margin-bottom: 0; }
+.pv-texto { margin-bottom: var(--space-10); }
+
+/* --- Multi-toggle de 3 opciones (componente del DOQMIND Viewer).
+   Colores del UI kit: éxito, error y contenido secundario. --- */
+.pv-mt-demo { max-width: 460px; margin-bottom: var(--space-10); border-radius: var(--radius-media); background: #272727; border: 1px solid #3d3d3d; overflow: hidden; }
+.pv-mt-fila { display: flex; align-items: center; justify-content: space-between; gap: var(--space-5); padding: var(--space-5); border-top: 1px solid #3d3d3d; font-family: Roboto, var(--font-body); font-size: 14px; color: #f6f6f6; }
+.pv-mt { display: inline-flex; flex: 0 0 auto; border: 1px solid #5d5d5d; border-radius: 4px; overflow: hidden; }
+.pv-mt-op { width: 36px; height: 34px; display: flex; align-items: center; justify-content: center; padding: 0; border: 0; background: transparent; color: #b0b0b0; font-family: Roboto, var(--font-body); font-size: 12px; cursor: pointer; transition: background-color 0.15s ease, color 0.15s ease; }
+.pv-mt-op + .pv-mt-op { border-left: 1px solid #5d5d5d; }
+.pv-mt-op:hover { background: #3d3d3d; color: #f6f6f6; }
+.pv-mt-ok[aria-pressed="true"] { background: #059666; color: #fff; }
+.pv-mt-mal[aria-pressed="true"] { background: #e11d3f; color: #fff; }
+.pv-mt-na[aria-pressed="true"] { background: #b0b0b0; color: #1b1b1b; font-weight: 600; }
+.pv-mt-op:focus-visible { outline: 2px solid #0094dd; outline-offset: -2px; }
+
+/* Componentes añadidos de una feature: van después de los mockups */
+.pv-componentes { margin-top: var(--space-10); }
+.pv-componentes > h4 { margin-bottom: var(--space-3); }
+
+/* Una línea de aire entre un título ("Mockups") y su galería */
+.pv-etapa-contenido .pv-bloque-titulo + .pv-galeria { margin-top: 1.6em; }
+
+/* Botón "Volver" de la vista de proyecto, a la izquierda del título.
+   En celular va arriba del título. */
+.pv-izq { display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-3); min-width: 0; }
+.pv-volver {
+  display: inline-flex; align-items: center; gap: var(--space-2); flex: 0 0 auto;
+  min-height: 44px; padding: 0 var(--space-5) 0 var(--space-3);
+  border: 1px solid var(--color-border); border-radius: var(--radius-pill); background: none;
+  font-family: var(--font-display); font-weight: var(--weight-semibold); font-size: 0.875rem;
+  color: var(--color-ink); cursor: pointer; transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+.pv-volver:hover { background-color: var(--color-accent); border-color: var(--color-accent); color: var(--color-white); }
+.pv-volver:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 2px; }
+@media (min-width: 900px) { .pv-izq { flex-direction: row; align-items: center; gap: var(--space-10); } }
+
+/* "Etapa X de Y" + título quedan fijos arriba mientras se hace scroll
+   dentro de la etapa. El fondo tapa lo que pasa por detrás. */
+.pv-contenido { padding-top: 0; }
+.pv-cabeza {
+  position: sticky;
+  top: 0;
+  z-index: 3;
+  margin-bottom: var(--space-5);
+  padding: var(--space-5) 0 var(--space-3);
+  background-color: var(--color-bg);
+  border-bottom: 1px solid var(--color-border-soft);
+}
+.pv-cabeza .pv-etapa-titulo { margin-bottom: 0; }
+@media (min-width: 900px) {
+  .pv-contenido { padding-top: 0; }
+  .pv-cabeza { padding-top: var(--space-10); }
+}
+
+/* --- Mockups por dispositivo (wireframes) --- */
+.pv-disp { margin-bottom: var(--space-10); }
+.pv-disp-toggle { display: inline-flex; gap: 2px; padding: 2px; margin-bottom: var(--space-10); border: 1px solid var(--color-border); border-radius: var(--radius-pill); }
+.pv-disp-btn { min-height: 40px; padding: 0 var(--space-5); border: 0; border-radius: var(--radius-pill); background: none; font-family: var(--font-display); font-weight: var(--weight-semibold); font-size: 0.875rem; color: var(--color-muted); cursor: pointer; transition: background-color 0.2s ease, color 0.2s ease; }
+.pv-disp-btn:hover { color: var(--color-ink); }
+.pv-disp-btn[aria-pressed="true"] { background-color: var(--color-accent); color: var(--color-white); }
+.pv-disp-btn:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 2px; }
+.pv-disp-grilla { display: grid; gap: var(--space-10) var(--space-5); margin: 0; padding: 0; list-style: none; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); justify-items: center; }
+.pv-disp-tablet .pv-disp-grilla { grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); }
+.pv-disp-desktop .pv-disp-grilla { grid-template-columns: 1fr; }
+.pv-disp-grilla figure { margin: 0; width: 100%; max-width: 270px; text-align: center; }
+.pv-disp-tablet figure { max-width: 460px; }
+.pv-disp-desktop figure { max-width: 900px; margin: 0 auto; }
+.pv-disp-grilla figcaption { margin-top: var(--space-3); font-family: var(--font-ui); font-size: 0.8125rem; color: var(--color-muted); }
+/* Marco del aparato */
+.pv-aparato { overflow: hidden; background: #fff; border: 8px solid #26262d; border-radius: 34px; box-shadow: 0 0 0 1px #4a4a55, 0 18px 34px -14px rgba(0, 0, 0, 0.7); }
+.pv-aparato img { display: block; width: 100%; height: auto; }
+.pv-disp-tablet .pv-aparato { border-width: 12px; border-radius: 26px; }
+.pv-disp-desktop .pv-aparato { border-width: 26px 6px 6px; border-radius: 12px; }
+
+/* Secciones de pantallas (Crear cartas, categorías, productos, Ajustes) */
+.pv-disp-seccion + .pv-disp-seccion { margin-top: var(--space-10); padding-top: var(--space-10); border-top: 1px solid var(--color-border-soft); }
+.pv-disp-titulo { margin: 0 0 var(--space-5); font-family: var(--font-display); font-weight: var(--weight-bold); font-size: 1.25rem; color: var(--color-ink); }
+
+/* --- Documentación de componentes --- */
+.pv-docs { margin-bottom: var(--space-10); }
+.pv-docs-titulo { margin: 0 0 var(--space-5); font-family: var(--font-display); font-weight: var(--weight-bold); font-size: 1.25rem; color: var(--color-ink); }
+.pv-docs section + section { margin-top: var(--space-10); }
+.pv-docs-grilla { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: var(--space-3); margin: 0; padding: 0; list-style: none; }
+.pv-docs-grilla li { display: flex; flex-direction: column; gap: var(--space-3); padding: var(--space-5); border: 1px solid var(--color-border-soft); border-radius: 12px; font-family: var(--font-ui); font-size: 0.875rem; color: var(--color-muted); }
+.pv-docs-grilla strong { color: var(--color-ink); font-size: 0.9375rem; }
+.pv-docs-grilla p { margin: 0; line-height: 1.5; }
+.pv-docs-grilla img { display: block; max-width: 100%; height: auto; }
+.pv-docs-variantes { margin-top: auto; font-size: 0.75rem; color: var(--color-ink); opacity: 0.75; }
+
+/* Fichas a todo el ancho, con la imagen sobre el fondo oscuro del sistema */
+.pv-docs-grilla { grid-template-columns: minmax(0, 1fr); }
+.pv-docs-variantes { margin-top: 0; }
+.pv-docs-muestra { display: flex; flex-wrap: wrap; align-items: flex-start; gap: var(--space-5); padding: var(--space-5); background: #0e1626; border-radius: 8px; }
+.pv-docs-grilla .pv-docs-muestra img { height: auto; max-width: 100%; }
+.pv-docs-grilla .pv-docs-muestra img[src*="barra-lateral"] { width: auto; height: 520px; }
+
+/* Toggle de dispositivo (iconos) dentro de la cabeza fija */
+.pv-cabeza-disp { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: var(--space-3) var(--space-5); }
+.pv-disp-toggle { margin-bottom: 0; }
+.pv-disp-btn { display: inline-flex; align-items: center; justify-content: center; min-width: 52px; min-height: 44px; padding: 0 var(--space-3); }
+
+/* Pasos deshabilitados (Upcoming) */
+.pv-etapa:disabled { cursor: default; pointer-events: none; }
+.pv-etapa:disabled .pv-etapa-nombre { color: var(--color-muted); }
+.pv-etapa:disabled .pv-etapa-num { border-style: dashed; color: var(--color-muted); }
+
+.pv-colores li > span, .pv-colores li > code { overflow-wrap: anywhere; }
+
+/* Aire y línea divisoria entre subsecciones (Font size, Spacing, etc.) */
+.pv-medidas + .pv-medidas { margin-top: var(--space-5); padding-top: var(--space-5); border-top: 1px solid var(--color-border-soft); }
+
+/* DOQMIND Main Platform: componentes claros sobre una sola superficie blanca */
+.pv-docs-muestra:has(img[src*="03-comp-"]) { background: #fff; align-self: flex-start; max-width: 100%; box-sizing: border-box; padding: var(--space-3); }
+
+/* --- Botones de DOQMIND redibujados (valores de su Figma) --- */
+.pv-bt-hoja { overflow-x: auto; max-width: 100%; padding: var(--space-5); background: #fff; border-radius: 8px; font-family: Inter, sans-serif; color: #334155; }
+.pv-bt-tabla { border-collapse: collapse; }
+.pv-bt-tabla th, .pv-bt-tabla td { padding: 10px 16px 10px 0; text-align: left; vertical-align: middle; white-space: nowrap; }
+.pv-bt-tabla thead th, .pv-bt-extra p { font-size: 11px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: #64748b; }
+.pv-bt-tabla tbody th { font-size: 12px; font-weight: 600; color: #0f172a; }
+.pv-bt-tabla tbody tr { border-top: 1px solid #e2e8f0; }
+.pv-bt-grupo { display: flex; align-items: center; gap: 8px; }
+.pv-bt { display: inline-flex; align-items: center; justify-content: center; gap: 10px; box-sizing: border-box; min-width: 100px; height: 33px; padding: 0 8px; border: 1px solid transparent; border-radius: 6px; font-size: 14px; font-weight: 500; line-height: 1; white-space: nowrap; }
+.pv-bt-ancho { min-width: 135px; }
+.pv-bt-corto { min-width: 87px; font-weight: 400; }
+.pv-bt-icono { min-width: 33px; width: 33px; padding: 0; }
+.pv-bt-prim { background: #1d2e92; color: #fff; }
+.pv-bt-prim.is-hover { background: #1a2879; }
+.pv-bt-prim.is-off { background: #a7b7eb; font-weight: 400; }
+.pv-bt-sec { background: #fff; border-color: #cbd5e1; color: #334155; }
+.pv-bt-sec.is-hover { border-color: #94a3b8; }
+.pv-bt-sec.is-off { background: #f1f5f9; border-color: transparent; color: #94a3b8; font-weight: 400; }
+.pv-bt-ter { background: #fff; color: #0094dd; }
+.pv-bt-peligro { background: #be123c; color: #fff; }
+.pv-bt-ok { background: #10b981; color: #fff; }
+.pv-bt-nada { color: #94a3b8; }
+.pv-bt-extra { display: flex; flex-wrap: wrap; gap: var(--space-10); margin-top: var(--space-5); padding-top: var(--space-5); border-top: 1px solid #e2e8f0; }
+.pv-bt-extra p { margin: 0 0 8px; }
+.pv-bt-partido { width: 211px; padding: 0; gap: 0; border-color: #cbd5e1; background: #fff; color: #334155; }
+.pv-bt-partido span { flex: 1; text-align: center; }
+.pv-bt-partido b { align-self: stretch; display: flex; align-items: center; justify-content: center; width: 40px; border-left: 1px solid #cbd5e1; font-size: 11px; }
+.pv-bt-partido b::before { content: none; }
+.pv-bt-partido b { color: #e11d3f; }
+.pv-bt-partido b.is-vacio { color: #7f93d8; }
+
+.pv-bt-tabla th, .pv-bt-tabla td { padding: 5px 16px 5px 0; }
+.pv-bt-tabla tbody tr { border-top: 0; }
+.pv-bt-tabla tbody th { font-weight: 400; color: #64748b; }
+.pv-bt-tabla .pv-bt-variante th { padding: 14px 0 4px; border-bottom: 1px solid #e2e8f0; font-weight: 600; font-size: 13px; color: #0f172a; }
+@media (max-width: 599px) { .pv-bt-tabla th, .pv-bt-tabla td { padding-right: 8px; } .pv-bt-hoja { padding: var(--space-3); } }
+
+.pv-bt-hoja { align-self: flex-start; box-sizing: border-box; }
+
+/* Paso que sigue al grupo de features: se separa para que no parezca parte de él */
+@media (min-width: 900px) { .pv-etapa-item.pv-separado { margin-top: var(--space-3); padding-top: var(--space-5); border-top: 1px solid rgba(127, 127, 127, 0.3); } }
+
+/* Capturas de pantalla completas: se ajustan al ancho, sin scroll lateral */
+.pv-figura.pv-figura-ajustada img { min-width: 0; }
+
+/* --- Vista resumida y selector "Resumen visual / Caso completo" --- */
+.pv-top { flex-wrap: wrap; }
+.pv-modos { display: flex; gap: 4px; padding: 4px; border: 1px solid var(--color-border-soft); border-radius: 999px; order: 3; width: 100%; box-sizing: border-box; }
+.pv-modos[hidden], .pv-resumen[hidden], .pv.en-resumen .pv-cuerpo { display: none; }
+.pv-modos button { flex: 1; min-height: 44px; padding: 0 var(--space-5); border: 0; border-radius: 999px; background: none; color: inherit; font: inherit; font-size: 0.875rem; cursor: pointer; white-space: nowrap; }
+.pv-modos button[aria-pressed="true"] { background: var(--color-accent); color: var(--color-white); font-weight: 600; }
+@media (min-width: 900px) { .pv-top { flex-wrap: nowrap; } .pv-modos { order: 0; width: auto; margin-left: auto; align-self: center; } }
+.pv-resumen { flex: 1 1 auto; min-height: 0; overflow-y: auto; padding: var(--space-5); }
+.pv-res { max-width: 960px; margin: 0 auto; }
+.pv-res section { margin-bottom: calc(var(--space-10) * 1.4); }
+.pv-res h3 { margin: 0 0 var(--space-3); font-size: 0.8125rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--color-muted); }
+.pv-res-lead { margin: 0 0 var(--space-5); font-size: clamp(1.5rem, 4vw, 2.25rem); line-height: 1.2; font-weight: 700; }
+.pv-res-datos { display: flex; flex-wrap: wrap; gap: var(--space-5) var(--space-10); margin: 0 0 var(--space-5); }
+.pv-res-datos dt { font-size: 0.75rem; color: var(--color-muted); }
+.pv-res-datos dd { margin: 0; }
+.pv-res .pv-res-imagen { display: block; width: 100%; height: auto; border-radius: 12px; }
+.pv-res-problema { margin: 0; font-size: clamp(1.125rem, 2.5vw, 1.375rem); line-height: 1.45; }
+.pv-res-tarjetas { display: grid; gap: var(--space-5); margin: 0; padding: 0; list-style: none; }
+@media (min-width: 600px) { .pv-res-tarjetas { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 1024px) { .pv-res-tarjetas { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.pv-res-tarjetas button { display: flex; flex-direction: column; gap: 6px; width: 100%; height: 100%; padding: 0 0 var(--space-3); overflow: hidden; border: 1px solid var(--color-border-soft); border-radius: 12px; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+.pv-res-tarjetas button:hover { border-color: currentColor; }
+.pv-res-tarjetas img { display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: top left; background: #fff; }
+.pv-res-tarjetas button > strong, .pv-res-tarjetas button > span { padding: 0 var(--space-3); }
+.pv-res-tarjetas strong { margin-top: 6px; }
+.pv-res-tarjetas button > span { font-size: 0.875rem; line-height: 1.4; color: var(--color-muted); }
+.pv-res-tambien { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3); margin: var(--space-5) 0 0; color: var(--color-muted); }
+.pv-res-tambien button { min-height: 44px; padding: 0 16px; border: 1px solid var(--color-border-soft); border-radius: 999px; background: none; color: var(--color-ink); font: inherit; font-size: 0.875rem; cursor: pointer; }
+.pv-res-claves { margin: 0; padding-left: 1.2em; list-style: disc; font-size: 1.125rem; line-height: 1.8; }
+
+/* comparación con pantallas de celular: no se estiran a todo el ancho */
+.pv-res .pv-res-movil .dmc-panel img { max-width: 320px; margin: 0 auto; }
+/* cuatro tarjetas: dos y dos */
+@media (min-width: 600px) { .pv-res-tarjetas:has(> li:first-child:nth-last-child(4)) { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.pv-res-tarjetas img.is-entera { box-sizing: border-box; padding: 12px; object-fit: contain; object-position: center; background: #0e1626; }

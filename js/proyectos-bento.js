@@ -57,6 +57,8 @@
       });
     }
 
+    // Tarjeta de UNA sola imagen (data-imagen, p. ej. en 3D): no cicla.
+    if (item.hasAttribute('data-imagen')) return;
     if (!tieneMouse || reducido) return; // en celular no hay hover: se queda con la portada
 
     item.addEventListener('pointerenter', function () {
@@ -109,10 +111,17 @@
     var datos = (typeof PROJECTS !== 'undefined') && PROJECTS[clave];
     if (!datos) return;
 
+    // Proyectos con "stages" (UX/UI): vista a pantalla completa por etapas
+    // (ver js/proyecto-vista.js). Los demás usan este modal de galería.
+    if (datos.stages && typeof window.abrirProyectoVista === 'function' &&
+        window.abrirProyectoVista(item, datos)) return;
+
     disparador = item;
     galeriaActual = datos.images;
     carpetaActual = datos.folder;
-    indiceModal = 0;
+    // data-imagen: la tarjeta es UNA imagen de la galería del cliente;
+    // el modal abre en esa y se puede seguir navegando por el resto.
+    indiceModal = parseInt(item.getAttribute('data-imagen'), 10) || 0;
 
     // Si el elemento tiene los dos idiomas como spans (lang="en"/"es"),
     // toma solo el del idioma actual; si no (como el título, que va
@@ -127,7 +136,10 @@
 
     elCategoria.textContent = textoIdioma(item.querySelector('.bento-item-categoria'));
     elAnio.textContent = textoIdioma(item.querySelector('.bento-badge-anio'));
-    elTitulo.textContent = textoIdioma(item.querySelector('.bento-item-titulo'));
+    // .bento-item-titulo-modal (opcional): título distinto al de la tarjeta
+    // (en 3D la tarjeta lleva el nombre de la imagen y el modal el cliente).
+    elTitulo.textContent = textoIdioma(item.querySelector('.bento-item-titulo-modal') ||
+                                       item.querySelector('.bento-item-titulo'));
     elSubtitulo.textContent = textoIdioma(item.querySelector('.bento-item-subtitulo'));
     elDescripcion.textContent = textoIdioma(item.querySelector('.bento-item-desc-completa'));
 
@@ -161,7 +173,8 @@
   // [data-proyecto] en vez de .bento-item: así también funciona en el
   // carrusel "Proyectos recientes" del home (index.html), que reutiliza
   // este mismo modal en vez de llevar a la página de la categoría.
-  document.querySelectorAll('[data-proyecto]').forEach(function (item) {
+  // (:not([data-clon]) — los clones del carrusel del home reenvían su click al original)
+  document.querySelectorAll('[data-proyecto]:not([data-clon])').forEach(function (item) {
     item.addEventListener('click', function (e) {
       e.preventDefault(); // por si el elemento es un <a> con href de respaldo
       abrirModal(item);
@@ -171,6 +184,23 @@
         e.preventDefault();
         abrirModal(item);
       }
+    });
+  });
+
+  // Filtro por cliente (3d-modeling.html): muestra solo las tarjetas
+  // cuyo data-cliente coincide con el botón elegido ("todos" = todas).
+  var filtros = document.querySelectorAll('.bento-filtros [data-filtro]');
+  filtros.forEach(function (boton) {
+    boton.addEventListener('click', function () {
+      var elegido = boton.getAttribute('data-filtro');
+      filtros.forEach(function (b) {
+        var activo = b === boton;
+        b.classList.toggle('is-active', activo);
+        b.setAttribute('aria-pressed', activo ? 'true' : 'false');
+      });
+      document.querySelectorAll('.bento-item[data-cliente]').forEach(function (it) {
+        it.hidden = elegido !== 'todos' && it.getAttribute('data-cliente') !== elegido;
+      });
     });
   });
 

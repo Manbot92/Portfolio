@@ -1,0 +1,31 @@
+/* Mockup interactivo del product tour. Pantallas de 1785 x 1004;
+   acercado muestra una zona de 1000 x 562. */
+.dmt { font-family: Inter, sans-serif; }
+.dmt-marco { container-type: inline-size; position: relative; overflow: hidden; border-radius: 12px; background: #fff; text-align: left; }
+.dmt-pantalla { --u: calc(100cqw / 1785); position: relative; width: calc(1785 * var(--u)); height: calc(1004 * var(--u)); transform-origin: 0 0; transition: transform 0.45s ease; }
+.dmt.is-zoom .dmt-pantalla { --u: calc(100cqw / 1000); margin-bottom: calc(-442 * var(--u)); margin-right: calc(-785 * var(--u)); }
+.dmt-paso { position: absolute; inset: 0; visibility: hidden; opacity: 0; transition: opacity 0.25s ease; }
+.dmt-paso.is-visible { visibility: visible; opacity: 1; }
+.dmt .dmt-paso img { display: block; width: 100%; min-width: 0; height: auto; }
+.dmt-pantalla .dmt-a { position: absolute; box-sizing: border-box; left: calc(var(--x) * var(--u)); top: calc(var(--y) * var(--u)); width: calc(var(--w) * var(--u)); height: calc(var(--h) * var(--u)); margin: 0; padding: 0; border: 0; border-radius: calc(6 * var(--u)); background: transparent; font: inherit; cursor: pointer; }
+.dmt-pantalla .dmt-zona:hover { background: rgba(2, 132, 199, 0.14); }
+.dmt-pantalla .dmt-paso.is-visible .is-accion { animation: dmt-pista 1.5s ease-out infinite; }
+@keyframes dmt-pista { from { box-shadow: 0 0 0 0 rgba(2, 132, 199, 0.75); } to { box-shadow: 0 0 0 calc(12 * var(--u)) rgba(2, 132, 199, 0); } }
+.dmt.is-marcado .dmt-pantalla .dmt-check { animation: none; }
+.dmt-pantalla .dmt-check[aria-pressed="true"] { background: #1d2e92; }
+.dmt-check[aria-pressed="true"]::after { content: ''; position: absolute; left: calc(7 * var(--u)); top: calc(3 * var(--u)); width: calc(4 * var(--u)); height: calc(9 * var(--u)); border: solid #fff; border-width: 0 calc(2 * var(--u)) calc(2 * var(--u)) 0; transform: rotate(45deg); }
+/* "Next" se activa al marcar algo (encima del botón apagado de la imagen) */
+.dmt-pantalla .dmt-sig { visibility: hidden; color: #fff; font-size: calc(14 * var(--u)); font-weight: 600; }
+.dmt.is-marcado .dmt-paso.is-visible .dmt-sig { visibility: visible; background: #0284c7; animation: dmt-pista 1.5s ease-out infinite; }
+.dmt-final { display: none; position: absolute; inset: 0; flex-direction: column; align-items: center; justify-content: center; gap: 16px; padding: 24px; background: rgba(15, 23, 42, 0.86); color: #fff; text-align: center; }
+.dmt.is-final .dmt-final { display: flex; }
+.dmt-final p { margin: 0; max-width: 360px; font-size: 15px; }
+.dmt-final button { min-height: 44px; padding: 0 22px; border: 0; border-radius: 999px; background: #fff; color: #0f172a; font: inherit; font-size: 14px; font-weight: 600; cursor: pointer; }
+.dmt-pie { display: none; }
+.dmt-pie.is-visible { display: inline; }
+.dmt-si-completa, .dmt:not(.is-zoom) .dmt-si-zoom { display: none; }
+.dmt:not(.is-zoom) .dmt-si-completa { display: inline; }
+@media (prefers-reduced-motion: reduce) {
+  .dmt-pantalla, .dmt-paso { transition: none; }
+  .dmt-pantalla .dmt-paso.is-visible .is-accion, .dmt.is-marcado .dmt-paso.is-visible .dmt-sig { animation: none; box-shadow: 0 0 0 calc(3 * var(--u)) rgba(2, 132, 199, 0.55); }
+}

@@ -19,7 +19,7 @@
   <!-- Tipografías del Figma: Alexandria y Archivo -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;700&family=Archivo:wght@400;600;700&family=Archivo+Black&family=Asta+Sans:wght@400&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;600&family=Inter:wght@400;500;600&family=Alexandria:wght@400;700&family=Archivo:wght@400;600;700&family=Archivo+Black&family=Asta+Sans:wght@400&display=swap" rel="stylesheet">
 
   <!-- Se ejecuta ANTES de que se pinte la página: marca que hay JS,
        y elige el idioma guardado (ver el mismo bloque en index.html,
@@ -38,12 +38,19 @@
   </script>
 
   <link rel="stylesheet" href="css/tokens.css?v=6">
-  <link rel="stylesheet" href="css/styles.css?v=86">
-  <link rel="stylesheet" href="css/proyectos-bento.css?v=4">
+  <link rel="stylesheet" href="css/styles.css?v=111">
+  <link rel="stylesheet" href="css/proyectos-bento.css?v=7">
+  <link rel="stylesheet" href="css/proyecto-vista.css?v=39">
+  <link rel="stylesheet" href="css/proyecto-demos.css?v=10">
+  <link rel="stylesheet" href="css/proyecto-demo-filtros.css?v=5">
+  <link rel="stylesheet" href="css/proyecto-demo-tour.css?v=1">
+  <link rel="stylesheet" href="css/proyecto-demo-procesos.css?v=2">
+  <link rel="stylesheet" href="css/ampliar.css?v=1">
 </head>
 <body>
 
   <canvas id="fondo-red" class="fondo-red" aria-hidden="true"></canvas>
+
 
   <div class="progreso" aria-hidden="true"><div class="progreso-barra"></div></div>
 
@@ -80,8 +87,7 @@
     <nav class="nav-pill" id="menu-principal" aria-label="Navegación principal">
       <a href="index.html#hello" class="nav-item"><span lang="en">Hello!</span><span lang="es">¡Hola!</span></a>
       <a href="ux-ui.html" class="nav-item">UX/UI</a>
-      <a href="branding.html" class="nav-item"><span lang="en">Branding &amp; Visual</span><span lang="es">Branding &amp; Visual</span></a>
-      <a href="3d-modeling.html" class="nav-item">3D</a>
+      <a href="visual-3d.html" class="nav-item"><span lang="en">Visual &amp; 3D</span><span lang="es">Visual y 3D</span></a>
       <a href="index.html#get-in-touch" class="nav-item nav-cta">
         <span lang="en">Let&rsquo;s connect</span><span lang="es">Conectemos</span>
         <span class="nav-cta-icono"><img src="assets/img/icon-arrow.svg" alt="" width="14" height="14"></span>
@@ -104,113 +110,80 @@
     <!-- ============================================================
          TÍTULO DE LA PÁGINA
          ============================================================ -->
-    <section class="pagina-intro pagina-intro-foto" data-reveal-group>
-
-      <!-- Foto de fondo + degradado naranja encima (mismo mecanismo
-           que el Hello del home, incluido el degradado que sigue al
-           mouse). Para cambiar la foto, reemplazá
-           assets/perfil/hero-foto-ux-ui.jpg manteniendo el nombre. -->
-      <div class="pagina-fondo" aria-hidden="true">
-        <img src="assets/perfil/hero-foto-ux-ui.jpg" alt="">
-      </div>
+    <section class="pagina-intro pagina-intro-estrellas" data-reveal-group>
 
       <div class="pagina-intro-contenido">
-        <p class="pagina-eyebrow" data-reveal>UX/UI Product Design</p>
+        <p class="pagina-eyebrow" data-reveal>Senior UX/UI Product Designer</p>
         <h1 class="pagina-titulo" data-reveal>
-          <span lang="en">Critical thinking. User empathy. Better products.</span>
-          <span lang="es">Pensamiento crítico. Empatía con el usuario. Mejores productos.</span>
+          <span lang="en">Critical thinking. Real workflows. Better software.</span>
+          <span lang="es">Pensamiento crítico. Flujos reales. Mejor software.</span>
         </h1>
         <p class="pagina-desc" data-reveal>
-          <span lang="en">I design digital products end to end, from the first idea and discovery
-            all the way to a real product that's ready for development.</span>
-          <span lang="es">Diseño productos digitales de principio a fin, transformando desde la
-            primera idea y el discovery hasta un producto real y listo para desarrollo.</span>
+          <span lang="en">B2B SaaS / 0-to-1 / web &amp; mobile</span>
+          <span lang="es">B2B SaaS / 0-to-1 / web &amp; mobile</span>
         </p>
 
-        <!-- Lleva a la sección de proyectos (#projects, más abajo);
-             ya tiene scroll-margin-top para no quedar tapada por el
-             header fijo (ver "main > section[id]" en el CSS). -->
-        <a class="btn-secundario" href="#projects" data-reveal>
-          <span lang="en">View projects</span><span lang="es">Ver proyectos</span>
-        </a>
-
-        <!-- Fila de especialidades numeradas + años de experiencia,
-             a modo de remate. Para agregar o quitar una especialidad,
-             copiá uno de los <div class="pagina-stat"> y sumalo o
-             borralo; el número (#01, #02...) es solo texto, así que
-             hay que corregirlo a mano si cambia el orden. -->
-        <div class="pagina-stats" data-reveal>
-          <div class="pagina-stat pagina-stat-destacado">
-            <span class="pagina-stat-titulo">
-              <span lang="en">+5 years<br>experience</span>
-              <span lang="es">+5 años<br>de experiencia</span>
-            </span>
-          </div>
-          <div class="pagina-stat">
-            <span class="pagina-stat-num">#01</span>
-            <span class="pagina-stat-titulo">SaaS</span>
-          </div>
-          <div class="pagina-stat">
-            <span class="pagina-stat-num">#02</span>
-            <span class="pagina-stat-titulo">B2B</span>
-          </div>
-          <div class="pagina-stat">
-            <span class="pagina-stat-num">#03</span>
-            <span class="pagina-stat-titulo">B2C</span>
-          </div>
-          <div class="pagina-stat">
-            <span class="pagina-stat-num">#04</span>
-            <span class="pagina-stat-titulo"><span lang="en">Websites</span><span lang="es">Sitios web</span></span>
-          </div>
-          <div class="pagina-stat">
-            <span class="pagina-stat-num">#05</span>
-            <span class="pagina-stat-titulo"><span lang="en">Landing</span><span lang="es">Landing</span></span>
-          </div>
-          <div class="pagina-stat">
-            <span class="pagina-stat-num">#06</span>
-            <span class="pagina-stat-titulo"><span lang="en">Dashboards</span><span lang="es">Dashboards</span></span>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ============================================================
-         SKILLS — etiquetas de habilidades de UX/UI.
-         Para agregar o quitar una etiqueta, edita su <li>.
-         ============================================================ -->
-    <section id="skills" class="skills">
-      <div class="skills-contenido">
-
-      <div class="skills-group" data-reveal-group>
-        <h2 class="skills-heading" data-reveal><span lang="en">Skills</span><span lang="es">Habilidades</span></h2>
-
-        <!-- Carrusel: una sola fila que no se corta nunca. El JS
-             ("CARRUSEL DE ETIQUETAS" en js/main.js) mide si las
-             etiquetas entran en el ancho disponible; si no entran,
-             las duplica y las hace desplazarse solas, muy despacio,
-             en loop infinito. Para agregar o quitar una etiqueta,
-             editá solo esta lista: el JS se encarga del resto. -->
-        <div class="tag-marquee" data-marquee>
-          <ul class="tag-list">
-            <li data-reveal><span lang="en">UX/UI Design</span><span lang="es">Diseño UX/UI</span></li>
-            <li data-reveal><span lang="en">User-Centered Design</span><span lang="es">Diseño centrado en el usuario</span></li>
-            <li data-reveal><span lang="en">AI Assisted Prototyping</span><span lang="es">Prototipado asistido por IA</span></li>
-            <li data-reveal><span lang="en">Wireframing</span><span lang="es">Wireframing</span></li>
-            <li data-reveal><span lang="en">User Flows</span><span lang="es">Flujos de usuario</span></li>
-            <li data-reveal><span lang="en">Hi &amp; Lo-Fi Prototyping</span><span lang="es">Prototipado de alta y baja fidelidad</span></li>
-            <li data-reveal><span lang="en">Design Systems</span><span lang="es">Sistemas de diseño</span></li>
-            <li data-reveal><span lang="en">Usability Testing</span><span lang="es">Test de usabilidad</span></li>
-            <li data-reveal><span lang="en">Information Architecture</span><span lang="es">Arquitectura de información</span></li>
-            <li data-reveal><span lang="en">Responsive Design</span><span lang="es">Diseño responsive</span></li>
-            <li data-reveal><span lang="en">Design Thinking</span><span lang="es">Design Thinking</span></li>
-            <li data-reveal><span lang="en">Design-to-Dev Handoff</span><span lang="es">Entrega a desarrollo</span></li>
-            <li data-reveal><span lang="en">Visual Identity</span><span lang="es">Identidad visual</span></li>
+        <!-- Fila de especialidades, bajo el subtítulo: cada chip despliega
+             debajo su lista (solo uno abierto a la vez; ver js/fortalezas.js).
+             Para editar una lista, cambiá los <li> de su panel. -->
+        <div class="pagina-fortalezas" data-reveal>
+          <ul class="fortalezas-chips">
+          <li><button type="button" class="fortaleza-chip" aria-expanded="false" aria-controls="fortaleza-sistemas"><span lang="en">Design systems &amp; UI</span><span lang="es">Sistemas de diseño y UI</span></button></li>
+          <li><button type="button" class="fortaleza-chip" aria-expanded="false" aria-controls="fortaleza-proceso"><span lang="en">UX process</span><span lang="es">Proceso UX</span></button></li>
+          <li><button type="button" class="fortaleza-chip" aria-expanded="false" aria-controls="fortaleza-handoff"><span lang="en">Handoff &amp; collaboration</span><span lang="es">Handoff y colaboración</span></button></li>
+          <li><button type="button" class="fortaleza-chip" aria-expanded="false" aria-controls="fortaleza-ia"><span lang="en">AI-powered workflows</span><span lang="es">Flujos con IA</span></button></li>
           </ul>
+        <div class="fortaleza-panel" id="fortaleza-sistemas">
+          <div class="fortaleza-panel-interior">
+            <ul class="fortaleza-tags">
+              <li><span lang="en">Design systems</span><span lang="es">Sistemas de diseño</span></li>
+              <li><span lang="en">Reusable patterns</span><span lang="es">Patrones reutilizables</span></li>
+              <li><span lang="en">Interaction design</span><span lang="es">Diseño de interacción</span></li>
+              <li><span lang="en">Responsive design</span><span lang="es">Diseño responsive</span></li>
+              <li><span lang="en">Accessible design</span><span lang="es">Diseño accesible</span></li>
+              <li><span lang="en">High-fidelity prototyping</span><span lang="es">Prototipado de alta fidelidad</span></li>
+            </ul>
+          </div>
+        </div>
+        <div class="fortaleza-panel" id="fortaleza-proceso">
+          <div class="fortaleza-panel-interior">
+            <ul class="fortaleza-tags">
+              <li><span lang="en">User-centered design</span><span lang="es">Diseño centrado en el usuario</span></li>
+              <li><span lang="en">User flows</span><span lang="es">Flujos de usuario</span></li>
+              <li><span lang="en">Wireframing</span><span lang="es">Wireframing</span></li>
+              <li><span lang="en">Information architecture</span><span lang="es">Arquitectura de información</span></li>
+              <li><span lang="en">Usability testing</span><span lang="es">Pruebas de usabilidad</span></li>
+              <li><span lang="en">A/B testing</span><span lang="es">Pruebas A/B</span></li>
+            </ul>
+          </div>
+        </div>
+        <div class="fortaleza-panel" id="fortaleza-handoff">
+          <div class="fortaleza-panel-interior">
+            <ul class="fortaleza-tags">
+              <li><span lang="en">Developer handoff</span><span lang="es">Entrega a desarrollo</span></li>
+              <li><span lang="en">Jira</span><span lang="es">Jira</span></li>
+              <li><span lang="en">Confluence</span><span lang="es">Confluence</span></li>
+              <li><span lang="en">Agile teams</span><span lang="es">Equipos ágiles</span></li>
+              <li><span lang="en">Stakeholder management</span><span lang="es">Relación con stakeholders</span></li>
+              <li><span lang="en">Design critique sessions</span><span lang="es">Sesiones de crítica de diseño</span></li>
+            </ul>
+          </div>
+        </div>
+        <div class="fortaleza-panel" id="fortaleza-ia">
+          <div class="fortaleza-panel-interior">
+            <ul class="fortaleza-tags">
+              <li><span lang="en">Claude</span><span lang="es">Claude</span></li>
+              <li><span lang="en">Claude Code</span><span lang="es">Claude Code</span></li>
+              <li><span lang="en">Figma Make</span><span lang="es">Figma Make</span></li>
+              <li><span lang="en">Perplexity</span><span lang="es">Perplexity</span></li>
+              <li><span lang="en">Adobe Firefly</span><span lang="es">Adobe Firefly</span></li>
+              <li><span lang="en">AI-assisted prototyping</span><span lang="es">Prototipado asistido por IA</span></li>
+            </ul>
+          </div>
+        </div>
         </div>
       </div>
-      </div>
     </section>
-
     <hr class="separador">
 
     <!-- ============================================================
@@ -231,6 +204,54 @@
     <section id="projects" class="bento-grid">
       <div class="bento-grid-vidrio">
 
+      <!-- ── Proyecto 3 ───────────────────────────────────────────── -->
+      <article class="bento-item" data-proyecto="doqmind-viewer" tabindex="0">
+        <div class="bento-item-fondo">
+          <img src="assets/projects/doqmind-viewer/00-portada.jpg" alt="" class="bento-img bento-img-activa">
+        </div>
+        <div class="bento-item-info">
+          <span class="bento-item-texto">
+            <h2 class="bento-item-titulo">DOQMIND Viewer</h2>
+            <span class="bento-item-categoria">SaaS · B2B · Internal tool · 0 to 1</span>
+          </span>
+          <span class="bento-item-flecha" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" aria-hidden="true" focusable="false">
+              <path d="M7 17L17 7M17 7H8M17 7V16" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </span>
+        </div>
+        <span class="bento-badge-anio" hidden><span lang="en">2023–2026</span><span lang="es">2023–2026</span></span>
+        <p class="bento-item-subtitulo" hidden>
+          <span lang="en">Collaborative asset viewer</span>
+          <span lang="es">Visor colaborativo de assets</span>
+        </p>
+        <p class="bento-item-desc-completa" hidden>
+          <span lang="en">I led the 0-to-1 design of the viewer. With nothing in place, I defined its first version
+            around the tools initially required, making them work together in a single interface without
+            conflicts and anticipating the scenarios in which they would interact, to mitigate errors at the
+            design stage.<br><br>
+            As the product matured, new requirements and tools made the viewer more powerful and enabled more
+            precise verification. My role was to translate each requirement into the next version of the viewer,
+            integrating every new feature into the existing layout so that the tools coexisted without friction,
+            the information architecture stayed solid and the design system remained consistent. Each new
+            component was first added to the component library and built on the established variables and
+            tokens, creating new ones only when needed, to preserve visual and spatial consistency and harmony
+            across the interface.</span>
+          <span lang="es">Lideré el diseño de 0 a 1 del viewer. Sin ningún antecedente, definí su primera versión a
+            partir de las herramientas requeridas inicialmente, logrando que convivieran en una sola interfaz
+            sin conflictos y anticipando los escenarios en los que interactuarían entre sí, para mitigar errores
+            desde el diseño.<br><br>
+            A medida que el producto maduró, nuevos requerimientos y herramientas hicieron del viewer una
+            solución más potente y permitieron una verificación más precisa. Mi rol fue traducir cada
+            requerimiento en la siguiente versión del viewer, integrando cada funcionalidad en el layout
+            existente para que las herramientas convivieran sin fricción, la arquitectura de información se
+            mantuviera sólida y el design system, consistente. Cada componente nuevo se incorporaba primero a la
+            librería de componentes y se construía sobre las variables y los tokens ya definidos, creando nuevos
+            solo cuando era necesario, para preservar la consistencia visual y espacial y la armonía entre todos
+            los elementos.</span>
+        </p>
+      </article>
+
       <!-- ── Proyecto 1 ───────────────────────────────────────────── -->
       <article class="bento-item" data-proyecto="wonder-menu" tabindex="0">
         <div class="bento-item-fondo">
@@ -239,7 +260,7 @@
         <div class="bento-item-info">
           <span class="bento-item-texto">
             <h2 class="bento-item-titulo">Wonder Menu</h2>
-            <span class="bento-item-categoria">SaaS</span>
+            <span class="bento-item-categoria">B2B2C · Web app · 0 to 1</span>
           </span>
           <span class="bento-item-flecha" aria-hidden="true">
             <svg viewBox="0 0 24 24" width="14" height="14" fill="none" aria-hidden="true" focusable="false">
@@ -253,15 +274,12 @@
           <span lang="es">Plataforma de gestión de menús digitales</span>
         </p>
         <p class="bento-item-desc-completa" hidden>
-          <span lang="en">As product owner and UX/UI designer, I shaped Wonder Menu: a platform that lets
-            venue managers (restaurants, cafés, bars, nightclubs and more) organize and manage their menus
-            quickly and intuitively from any device. Changes go live in real time, so customers always see
-            up-to-date products when they browse the menu at the venue.</span>
-          <span lang="es">Como product owner y diseñador UX/UI, di forma a Wonder Menu: una plataforma que
-            permite a los administradores de locales (restaurantes, cafeterías, bares, discotecas y más)
-            organizar y gestionar sus cartas y menús de forma rápida e intuitiva desde cualquier dispositivo.
-            Los cambios se publican en tiempo real, para que los clientes siempre vean los productos
-            actualizados cuando consultan la carta en el local.</span>
+          <span lang="en">We are a team of three: a brand designer, a full stack developer and me, in charge of the
+            product's UX/UI design. My responsibilities include designing the user flows and testing the platform
+            with real users across the different actions that can be performed in it.</span>
+          <span lang="es">Somos un equipo de tres personas: una diseñadora de marca, un desarrollador full stack y yo,
+            a cargo del diseño UX/UI del producto. Entre mis responsabilidades están diseñar los flujos de uso y
+            hacer pruebas con usuarios reales sobre las distintas acciones que se pueden realizar en la plataforma.</span>
         </p>
       </article>
 
@@ -303,8 +321,8 @@
         </div>
         <div class="bento-item-info">
           <span class="bento-item-texto">
-            <h2 class="bento-item-titulo">DOQMIND</h2>
-            <span class="bento-item-categoria">SaaS</span>
+            <h2 class="bento-item-titulo">DOQMIND Main Platform</h2>
+            <span class="bento-item-categoria">SaaS · B2B</span>
           </span>
           <span class="bento-item-flecha" aria-hidden="true">
             <svg viewBox="0 0 24 24" width="14" height="14" fill="none" aria-hidden="true" focusable="false">
@@ -312,7 +330,7 @@
             </svg>
           </span>
         </div>
-        <span class="bento-badge-anio" hidden><span lang="en">2023–Present</span><span lang="es">2023–Presente</span></span>
+        <span class="bento-badge-anio" hidden><span lang="en">2023–2026</span><span lang="es">2023–2026</span></span>
         <p class="bento-item-subtitulo" hidden>
           <span lang="en">Workflow and assets management platform</span>
           <span lang="es">Plataforma de gestión de flujos de trabajo y activos</span>
@@ -322,52 +340,22 @@
             poorly optimized workflows causing bottlenecks and inconsistent interfaces that felt tedious to
             users. I redesigned dozens of screens and built a structured design system with a clear, versatile
             visual identity tailored for client customization. Ultimately, we optimized user task times and
-            provided a much simpler way to search for files and manage projects.</span>
+            provided a much simpler way to search for files and manage projects.
+              I was also responsible for designing, from 0 to 1, the new management platform, DOQMIND
+              Next Gen: a paradigm shift in how each company manages its processes, together with new
+              technologies and integrations, new frameworks and a new visual identity.</span>
           <span lang="es">Entré a este proyecto con la plataforma ya en marcha para resolver problemas
             críticos: flujos mal optimizados que generaban cuellos de botella e interfaces sin consistencia
             visual que resultaban tediosas para el usuario. Rediseñé decenas de pantallas y estructuré un
             sistema de diseño con una identidad visual clara y versátil para la personalización de cada
             cliente. Al final, logramos optimizar los tiempos de trabajo de los usuarios y les dimos una
-            forma mucho más sencilla de buscar archivos y gestionar sus proyectos.</span>
+            forma mucho más sencilla de buscar archivos y gestionar sus proyectos.
+              También fui el encargado de diseñar de 0 a 1 la nueva plataforma de gestión, DOQMIND
+              Next Gen: un cambio de paradigma en la forma en que cada empresa gestiona sus procesos,
+              junto con nuevas tecnologías e integraciones, nuevos frameworks y una nueva identidad visual.</span>
         </p>
       </article>
 
-      <!-- ── Proyecto 3 ───────────────────────────────────────────── -->
-      <article class="bento-item" data-proyecto="doqmind-viewer" tabindex="0">
-        <div class="bento-item-fondo">
-          <img src="assets/projects/doqmind-viewer/00-portada.jpg" alt="" class="bento-img bento-img-activa">
-        </div>
-        <div class="bento-item-info">
-          <span class="bento-item-texto">
-            <h2 class="bento-item-titulo">DOQMIND Viewer</h2>
-            <span class="bento-item-categoria">SaaS</span>
-          </span>
-          <span class="bento-item-flecha" aria-hidden="true">
-            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" aria-hidden="true" focusable="false">
-              <path d="M7 17L17 7M17 7H8M17 7V16" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-            </svg>
-          </span>
-        </div>
-        <span class="bento-badge-anio" hidden><span lang="en">2023–Present</span><span lang="es">2023–Presente</span></span>
-        <p class="bento-item-subtitulo" hidden>
-          <span lang="en">Collaborative asset viewer</span>
-          <span lang="es">Visor colaborativo de assets</span>
-        </p>
-        <p class="bento-item-desc-completa" hidden>
-          <span lang="en">I designed this interface from scratch based on an initial set of technical
-            requirements and collaborative tools. I mapped out interaction flows and structured a
-            workspace where complex features—such as distance measuring, color layer inspection,
-            barcode analysis, multi-page viewing, and live commenting—could coexist seamlessly.
-            The tool is currently live, used in real-time operations, and continuously evolving.</span>
-          <span lang="es">Diseñé esta interfaz desde cero a partir de una lista inicial de
-            requerimientos técnicos y herramientas colaborativas. Me encargué de diagramar
-            las interacciones y estructurar un espacio de trabajo donde funciones complejas
-            como medición de distancias, inspección de capas de color, códigos de barras,
-            paginado y comentarios en tiempo real convivieran de manera intuitiva y sin choques
-            operativos. La herramienta está completamente funcional, es utilizada en tiempo real
-            por los clientes de la compañía y continúa sumando mejoras.</span>
-        </p>
-      </article>
 
       <!-- ── Proyecto 5 ───────────────────────────────────────────── -->
       <article class="bento-item" data-proyecto="omega-security" tabindex="0">
@@ -630,9 +618,7 @@
         <ul class="footer-lista">
           <li><a href="index.html#hello"><span lang="en">Hello!</span><span lang="es">¡Hola!</span></a></li>
           <li><a href="ux-ui.html">UX/UI</a></li>
-          <li><a href="branding.html">Branding</a></li>
-          <li><a href="3d-modeling.html">3D</a></li>
-          <li><a href="ux-ui.html#skills"><span lang="en">Skills</span><span lang="es">Habilidades</span></a></li>
+          <li><a href="visual-3d.html"><span lang="en">Visual &amp; 3D</span><span lang="es">Visual y 3D</span></a></li>
           <li><a href="index.html#get-in-touch"><span lang="en">Contact</span><span lang="es">Contacto</span></a></li>
         </ul>
       </div>
@@ -648,8 +634,15 @@
     </div>
   </footer>
 
-  <script src="js/projects.js"></script>
+  <script src="js/projects.js?v=49"></script>
   <script src="js/main.js?v=33"></script>
-  <script src="js/proyectos-bento.js?v=3"></script>
+  <script src="js/fortalezas.js?v=1"></script>
+  <script src="js/proyecto-demos.js?v=9"></script>
+  <script src="js/proyecto-demo-filtros.js?v=5"></script>
+  <script src="js/proyecto-demo-tour.js?v=3"></script>
+  <script src="js/proyecto-demo-procesos.js?v=2"></script>
+  <script src="js/proyecto-vista.js?v=48"></script>
+  <script src="js/ampliar.js?v=5"></script>
+  <script src="js/proyectos-bento.js?v=6"></script>
 </body>
 </html>

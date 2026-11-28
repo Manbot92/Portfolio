@@ -358,15 +358,74 @@
     item.removeAttribute('data-reveal');
     item.style.removeProperty('--reveal-delay');
   });
-  original.forEach(function (item) {
-    pista.appendChild(item.cloneNode(true));
+
+  // Ancho de UNA vuelta completa: al llegar ahí, el offset vuelve a 0
+  // sin que se note, porque la copia que sigue es idéntica.
+  var mitad = 0;
+  var offset = 0; // 0 a -mitad
+  var filtroActual = 'ux';
+
+  // Arma el carrusel para una categoría: muestra solo las tarjetas de
+  // esa categoría y las repite (clones, marcados con data-clon) las
+  // veces que haga falta para que el loop no deje huecos, incluso si
+  // la categoría tiene pocos proyectos.
+  function armar(filtro) {
+    filtroActual = filtro;
+    Array.prototype.slice.call(pista.querySelectorAll('[data-clon]')).forEach(function (c) {
+      pista.removeChild(c);
+    });
+    var visibles = original.filter(function (item) {
+      var coincide = item.getAttribute('data-categoria') === filtro;
+      item.hidden = !coincide;
+      return coincide;
+    });
+    if (!visibles.length) return;
+
+    function agregarVuelta() {
+      visibles.forEach(function (item) {
+        var clon = item.cloneNode(true);
+        clon.setAttribute('data-clon', '');
+        pista.appendChild(clon);
+      });
+    }
+    agregarVuelta();
+    mitad = pista.scrollWidth / 2;
+    var tope = 12;
+    while (pista.scrollWidth < carrusel.clientWidth + mitad && tope-- > 0) agregarVuelta();
+    offset = 0;
+  }
+  armar(filtroActual);
+
+  // Toggle de categoría
+  var tabs = document.querySelectorAll('.recientes-tabs [data-filtro]');
+  tabs.forEach(function (tab) {
+    tab.addEventListener('click', function () {
+      tabs.forEach(function (t) {
+        var activo = t === tab;
+        t.classList.toggle('is-active', activo);
+        t.setAttribute('aria-pressed', activo ? 'true' : 'false');
+      });
+      armar(tab.getAttribute('data-filtro'));
+    });
   });
 
-  // Ancho de UNA vuelta completa (la mitad del ancho total, ya que el
-  // contenido está duplicado): al llegar ahí, el offset vuelve a 0
-  // sin que se note, porque la copia es idéntica.
-  var mitad = pista.scrollWidth / 2;
-  var offset = 0; // 0 a -mitad
+  // Los clones se crean después de que js/proyectos-bento.js (o antes
+  // de que esté listo) engancha sus clicks, así que no tienen el
+  // listener del modal: el click de un clon se le pasa al original.
+  carrusel.addEventListener('click', function (e) {
+    var clon = e.target.closest && e.target.closest('[data-clon]');
+    if (!clon) return;
+    e.preventDefault();
+    var clave = clon.getAttribute('data-proyecto');
+    var orig = original.filter(function (o) { return o.getAttribute('data-proyecto') === clave; })[0];
+    if (orig) orig.click();
+  });
+
+  var cierre;
+  window.addEventListener('resize', function () {
+    clearTimeout(cierre);
+    cierre = setTimeout(function () { armar(filtroActual); }, 150);
+  });
 
   var arrastrando = false;
   var seMovio = false;

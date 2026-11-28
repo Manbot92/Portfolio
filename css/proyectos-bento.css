@@ -394,3 +394,38 @@
   .bento-modal,
   .bento-modal-caja { transition: none; }
 }
+
+/* --- Filtro por cliente (3d-modeling.html): centrado, y en celular
+   las opciones pasan a varias líneas en vez de desbordar. El filtrado
+   lo hace js/proyectos-bento.js (data-filtro / data-cliente). --- */
+.categoria-tabs.bento-filtros {
+  flex-wrap: wrap;
+  justify-content: center;
+  width: max-content;
+  max-width: calc(100% - var(--space-5) * 2);
+  margin: 0 auto 32px;
+}
+.bento-filtros .categoria-tab { min-height: 44px; }
+
+/* --- Etiqueta con la fecha del proyecto, sobre la esquina superior
+   derecha de la foto de cada tarjeta. El dato sale del mismo
+   ".bento-badge-anio" que usa el modal (en el HTML va "hidden"). --- */
+.bento-item { position: relative; }
+.bento-item > .bento-badge-anio[hidden] {
+  display: block !important; /* gana a [hidden] { display:none !important } */
+  position: absolute;
+  top: calc(var(--space-5) + 10px);
+  right: calc(var(--space-5) + 10px);
+  z-index: 2;
+  padding: 3px 10px;
+  border-radius: var(--radius-pill);
+  background-color: rgba(0, 0, 0, 0.55);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  font-family: var(--font-ui);
+  font-size: 0.6875rem;
+  line-height: 1.5;
+  color: #e6e6e6;
+  pointer-events: none;
+}

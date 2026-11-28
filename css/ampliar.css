@@ -1,0 +1,11 @@
+/* Ver en grande (js/ampliar.js) */
+#pv-contenido img[tabindex="0"], #pv-contenido .dma-pantalla img { cursor: zoom-in; }
+
+.amp { box-sizing: border-box; width: 100vw; height: 100vh; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: rgba(8, 7, 6, 0.96); }
+.amp::backdrop { background: rgba(0, 0, 0, 0.8); }
+.amp-marco { display: flex; box-sizing: border-box; width: 100%; height: 100%; overflow: auto; padding: 64px 16px 16px; }
+.amp .amp-img { display: block; margin: auto; max-width: 100%; max-height: 100%; min-width: 0; object-fit: contain; cursor: zoom-in; }
+.amp.is-real .amp-img { flex: none; max-width: none; max-height: none; cursor: zoom-out; }
+.amp-cerrar { position: absolute; top: 10px; right: 16px; z-index: 1; width: 44px; height: 44px; border: 1px solid rgba(255, 255, 255, 0.35); border-radius: 50%; background: rgba(0, 0, 0, 0.6); color: #fff; font-size: 24px; line-height: 1; cursor: pointer; }
+.amp-cerrar:hover { border-color: #fff; }
+.amp-abierta #pv-contenido { overflow: hidden; }
