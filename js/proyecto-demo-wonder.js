@@ -96,4 +96,31 @@
       return '<span class="dmwm-pie' + (i === 0 ? ' is-visible' : '') + '" data-pie="' + p[0] + '">' + bi(p[3].replace(/"/g, '&quot;'), p[4].replace(/"/g, '&quot;')) + '</span>';
     }).join('') + '</p><button type="button" class="dmwm-reinicio" data-dmwm="inicio">' + bi('Start again', 'Empezar de nuevo') + '</button></div>';
   };
+
+  // Centinela Rondas: una ronda completa. Pantallas de 300 x 602; las zonas
+  // se dan en px de la imagen original y se restan al origen de cada celular.
+  window.DEMOS_DOQMIND.rondasFlujo = function () {
+    var ruta = 'assets/projects/centinela-rondas/app-';
+    var X = [133, 542, 951];
+    // paso: [nombre, imagen, columna, zona principal, destino, texto en, texto es]
+    var pasos = [
+      ['inicio', '01-inicio', 0, [174, 419, 216, 40], 'verificacion', 'Start the next round.', 'Inicia la próxima ronda.'],
+      ['verificacion', '02-verificacion', 1, [569, 625, 244, 36], 'curso', 'Everything is ready: start and record.', 'Todo listo: comienza a grabar.'],
+      ['curso', '03-en-curso', 2, [979, 324, 243, 54], 'escanear', 'At the point, press "Escanear tag".', 'En el punto, toca "Escanear tag".'],
+      ['escanear', '06-escanear', 2, [1005, 313, 191, 187], 'marcada', 'Point at the QR code (tap the frame).', 'Apunta al código QR (toca el recuadro).'],
+      ['marcada', '04-marcada', 0, [159, 625, 246, 36], 'novedad', 'Point recorded. Something wrong? Report it.', 'Punto marcado. ¿Algo raro? Repórtalo.'],
+      ['novedad', '05-novedad', 1, [571, 625, 242, 36], 'novedades', 'Save the incident.', 'Guarda la novedad.'],
+      ['novedades', '07-novedades', 0, [163, 582, 238, 39], 'curso-fin', 'Go back to the round.', 'Vuelve al recorrido.'],
+      ['curso-fin', '03-en-curso', 2, [979, 623, 243, 38], 'finalizar', 'When you are done, press "Finalizar recorrido".', 'Al terminar, toca "Finalizar recorrido".'],
+      ['finalizar', '08-finalizar', 1, [572, 584, 240, 41], 'guardado', 'Confirm and save.', 'Confirma y guarda.'],
+      ['guardado', '09-guardado', 2, [982, 571, 238, 40], 'inicio', 'Round saved: the supervisor can already see it.', 'Ronda guardada: el supervisor ya puede verla.']
+    ];
+    return '<div class="dmwm"><div class="dmwm-telefono dmpx">' + pasos.map(function (p, i) {
+      var z = p[3];
+      return '<div class="dmwm-paso' + (i === 0 ? ' is-visible' : '') + '" data-paso="' + p[0] + '"><img src="' + ruta + p[1] + '.png" width="300" height="602" alt="Centinela Rondas: ' + p[0] + '">' +
+        '<button type="button" class="dmwm-zona is-accion" style="left:' + ((z[0] - X[p[2]]) / 3) + '%;top:' + ((z[1] - 94) / 6.02) + '%;width:' + (z[2] / 3) + '%;height:' + (z[3] / 6.02) + '%" data-dmwm="' + p[4] + '" aria-label="' + p[6].replace(/"/g, '&quot;') + '"></button></div>';
+    }).join('') + '</div><p class="pv-caption" aria-live="polite">' + pasos.map(function (p, i) {
+      return '<span class="dmwm-pie' + (i === 0 ? ' is-visible' : '') + '" data-pie="' + p[0] + '">' + bi(p[5].replace(/"/g, '&quot;'), p[6].replace(/"/g, '&quot;')) + '</span>';
+    }).join('') + '</p><button type="button" class="dmwm-reinicio" data-dmwm="inicio">' + bi('Start again', 'Empezar de nuevo') + '</button></div>';
+  };
 })();

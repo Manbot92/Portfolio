@@ -139,6 +139,9 @@
           : img(s.cover.file, s.cover.alt, 'pv-res-imagen')) +
       '</section>' +
       '<section><h3>' + t(s.problemTitle || { en: 'The problem', es: 'El problema' }) + '</h3><p class="pv-res-problema">' + t(s.problem) + '</p></section>' +
+      (s.found ? '<section><h3>' + t(s.found.title) + '</h3><p class="pv-res-problema">' + t(s.found.text) + '</p><ul class="pv-res-claves">' + s.found.items.en.map(function (x, k) {
+        return '<li>' + bi(x, s.found.items.es[k]) + '</li>';
+      }).join('') + '</ul></section>' : '') +
       (s.challenge ? '<section><h3>' + bi('Design challenge', 'Reto de diseño') + '</h3><p class="pv-res-problema">' + t(s.challenge) + '</p></section>' : '') +
       (s.demo && window.DEMOS_DOQMIND && window.DEMOS_DOQMIND[s.demo.name]
         ? '<section><h3>' + t(s.demo.title) + '</h3><div class="dmc-panel is-visible pv-res-demo">' + window.DEMOS_DOQMIND[s.demo.name]() + '</div></section>' : '') +

@@ -1085,7 +1085,38 @@ const PROJECTS = {
 
   'centinela-rondas': {
     folder: 'assets/projects/centinela-rondas/',
-    stages: {},
+    stages: {
+      summary: {
+        only: true,
+        phones: true,
+        cover: { file: '00-portada.jpg', alt: 'A guard using Centinela Rondas on a phone' },
+        lead: { en: 'An app that shows each security round really happened, from the guard\'s phone.', es: 'Una app que comprueba que cada ronda de vigilancia se hizo, desde el celular del rondero.' },
+        role: { en: 'UX/UI design · field research', es: 'Diseño UX/UI · investigación de campo' },
+        problemTitle: { en: 'The starting point', es: 'El punto de partida' },
+        problem: {
+          en: 'Security staff at residential buildings and companies walk through points set by an auditor of the security company. Each point has a QR tag the guard scans with a phone. That was the only requirement: to record that every point was visited. Nothing like it existed, so it was designed from zero.',
+          es: 'El personal de seguridad de unidades residenciales y empresas recorre puntos que un auditor de la empresa de seguridad define. En cada punto hay un tag con código QR que el rondero escanea con su celular. Ese era el único requerimiento: dejar registro de que se pasó por todos. No existía nada, así que se diseñó de cero.'
+        },
+        found: {
+          title: { en: 'What came up along the way', es: 'Lo que fue apareciendo' },
+          text: { en: 'Scanning points was not enough to understand a round. As the project moved forward, needs nobody had considered showed up:', es: 'Escanear los puntos no bastaba para entender una ronda. Al avanzar el proyecto aparecieron necesidades que no se habían contemplado:' },
+          items: { en: ['How long the round takes', 'Recording the route', 'Reporting incidents during the round'], es: ['Cuánto dura la ronda', 'La grabación del recorrido', 'El registro de eventualidades durante la ronda'] }
+        },
+        challenge: {
+          en: 'Let a supervisor see the details of every round without having walked it and without having to call the guard.',
+          es: 'Que un supervisor pudiera ver el detalle de cada ronda sin haberla hecho y sin tener que comunicarse con el rondero.'
+        },
+        demo: { name: 'rondasFlujo', title: { en: 'Walk a round', es: 'Hacer una ronda' } },
+        cardsTitle: { en: 'Design decisions', es: 'Decisiones de diseño' },
+        cards: [
+          { file: 'app-02-verificacion.png', title: { en: 'Check before starting', es: 'Verificar antes de salir' }, text: { en: 'Location, camera and battery, plus the points ahead', es: 'Ubicación, cámara y batería, y los puntos por recorrer' } },
+          { file: 'app-03-en-curso.png', title: { en: 'One main action', es: 'Una acción principal' }, text: { en: 'Scan the next tag, with time and progress in view', es: 'Escanear el siguiente tag, con tiempo y avance a la vista' } },
+          { file: 'app-05-novedad.png', title: { en: 'Report on the spot', es: 'Reportar en el momento' }, text: { en: 'Type, priority and photo without leaving the round', es: 'Tipo, prioridad y foto sin salir de la ronda' } },
+          { file: 'app-09-guardado.png', title: { en: 'Ready for the supervisor', es: 'Listo para el supervisor' }, text: { en: 'Duration, points, incidents and sync status', es: 'Duración, puntos, novedades y estado de sincronización' } }
+        ],
+        note: { en: 'The client name, brand and data shown were changed for confidentiality.', es: 'El nombre del cliente, la marca y los datos que se muestran fueron cambiados por confidencialidad.' }
+      }
+    },
     images: [
       { file: '01.jpg', caption: 'Mobile — home, pre-round check and round in progress' },
       { file: '02.jpg', caption: 'Mobile — station marked, incident report and tag scan' },
