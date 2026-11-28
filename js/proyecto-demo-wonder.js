@@ -123,4 +123,46 @@
       return '<span class="dmwm-pie' + (i === 0 ? ' is-visible' : '') + '" data-pie="' + p[0] + '">' + bi(p[5].replace(/"/g, '&quot;'), p[6].replace(/"/g, '&quot;')) + '</span>';
     }).join('') + '</p><button type="button" class="dmwm-reinicio" data-dmwm="inicio">' + bi('Start again', 'Empezar de nuevo') + '</button></div>';
   };
+
+  // Le Grand Francés: un pedido de principio a fin (pantallas de 1785 x 1004)
+  window.DEMOS_DOQMIND.panaderiaFlujo = function () {
+    var ruta = 'assets/projects/le-grand-frances-bakery/';
+    // [nombre, imagen, zonas [x, y, ancho, alto, destino, es la principal], en, es]
+    var pasos = [
+      ['inicio', '01-home', [[540, 108, 112, 38, 'productos', true], [1505, 100, 60, 55, 'carrito']], 'Press "Productos".', 'Toca "Productos".'],
+      ['productos', '02-productos', [[218, 243, 384, 395, 'producto', true]], 'Choose a product.', 'Elige un producto.'],
+      ['producto', '03-producto', [[1027, 706, 244, 60, 'carrito', true]], 'Press "Agregar al carrito".', 'Toca "Agregar al carrito".'],
+      ['carrito', '04-payment', [[1164, 813, 369, 59, 'facturacion', true]], 'Check the order and press "Finalizar compra".', 'Revisa el pedido y toca "Finalizar compra".'],
+      ['facturacion', '05-facturacion', [[1138, 673, 178, 60, 'fin', true]], 'Fill in the data and press "Iniciar pago".', 'Con los datos listos, toca "Iniciar pago".'],
+      ['fin', '05-facturacion', [], 'End of the demo: the payment continues with the payment provider.', 'Fin de la demo: el pago continúa con la pasarela.']
+    ];
+    return '<div class="dmwm"><div class="dmwm-telefono is-web">' + pasos.map(function (p, i) {
+      return '<div class="dmwm-paso' + (i === 0 ? ' is-visible' : '') + '" data-paso="' + p[0] + '"><img src="' + ruta + p[1] + '.jpg" width="1785" height="1004" alt="Le Grand Francés: ' + p[0] + '">' +
+        p[2].map(function (z) {
+          return '<button type="button" class="dmwm-zona' + (z[5] ? ' is-accion' : '') + '" style="left:' + (z[0] / 17.85) + '%;top:' + (z[1] / 10.04) + '%;width:' + (z[2] / 17.85) + '%;height:' + (z[3] / 10.04) + '%" data-dmwm="' + z[4] + '" aria-label="' + p[4].replace(/"/g, '&quot;') + '"></button>';
+        }).join('') + '</div>';
+    }).join('') + '</div><p class="pv-caption" aria-live="polite">' + pasos.map(function (p, i) {
+      return '<span class="dmwm-pie' + (i === 0 ? ' is-visible' : '') + '" data-pie="' + p[0] + '">' + bi(p[3].replace(/"/g, '&quot;'), p[4].replace(/"/g, '&quot;')) + '</span>';
+    }).join('') + '</p><button type="button" class="dmwm-reinicio" data-dmwm="inicio">' + bi('Start again', 'Empezar de nuevo') + '</button></div>';
+  };
+
+  // Driven Properties: de la ciudad a la galería de una propiedad (1785 x 1004)
+  window.DEMOS_DOQMIND.dubaiFlujo = function () {
+    var ruta = 'assets/projects/driven-properties-latam/';
+    var pasos = [
+      ['inicio', '01-destacados', [[1354, 160, 120, 26, 'ciudad', true], [1415, 198, 62, 28, 'venta']], 'Open "Conoce Dubai" in the menu.', 'Abre "Conoce Dubai" en el menú.'],
+      ['ciudad', '02-conoce-dubai', [[883, 133, 615, 738, 'barrio', true]], 'Read about the city, then tap the card.', 'Conoce la ciudad y toca la tarjeta.'],
+      ['barrio', '03-barrio-downtown', [[1422, 195, 62, 28, 'venta', true]], 'This is Downtown. Now open "Venta".', 'Esto es Downtown. Ahora abre "Venta".'],
+      ['venta', '04-proyectos', [[913, 268, 275, 339, 'detalle', true]], 'Choose Sunrise Bay.', 'Elige Sunrise Bay.'],
+      ['detalle', '05-detalle-propiedad', [[310, 44, 212, 74, 'inicio', true]], 'The property gallery. Tap the logo to go back.', 'La galería de la propiedad. Toca el logo para volver.']
+    ];
+    return '<div class="dmwm"><div class="dmwm-telefono is-web">' + pasos.map(function (p, i) {
+      return '<div class="dmwm-paso' + (i === 0 ? ' is-visible' : '') + '" data-paso="' + p[0] + '"><img src="' + ruta + p[1] + '.jpg" width="1785" height="1004" alt="Driven Properties: ' + p[0] + '">' +
+        p[2].map(function (z) {
+          return '<button type="button" class="dmwm-zona' + (z[5] ? ' is-accion' : '') + '" style="left:' + (z[0] / 17.85) + '%;top:' + (z[1] / 10.04) + '%;width:' + (z[2] / 17.85) + '%;height:' + (z[3] / 10.04) + '%" data-dmwm="' + z[4] + '" aria-label="' + p[4].replace(/"/g, '&quot;') + '"></button>';
+        }).join('') + '</div>';
+    }).join('') + '</div><p class="pv-caption" aria-live="polite">' + pasos.map(function (p, i) {
+      return '<span class="dmwm-pie' + (i === 0 ? ' is-visible' : '') + '" data-pie="' + p[0] + '">' + bi(p[3].replace(/"/g, '&quot;'), p[4].replace(/"/g, '&quot;')) + '</span>';
+    }).join('') + '</p><button type="button" class="dmwm-reinicio" data-dmwm="inicio">' + bi('Start again', 'Empezar de nuevo') + '</button></div>';
+  };
 })();

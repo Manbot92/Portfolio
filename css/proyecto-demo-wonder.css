@@ -33,3 +33,5 @@
 .pv-res-ficha > span { font-size: 0.875rem; line-height: 1.4; color: var(--color-muted); }
 .pv-res .pv-res-telefonos .pv-res-tarjetas img { box-sizing: border-box; width: 100%; height: auto; aspect-ratio: auto; max-width: 230px; margin: var(--space-3) auto 0; object-fit: contain; background: none; }
 .pv-res-nota { margin: 0 0 var(--space-10); padding: var(--space-5); border: 1px dashed var(--color-border-soft); border-radius: 12px; text-align: center; }
+/* flujo en pantallas de escritorio */
+.dmwm-telefono.is-web { width: 100%; border-radius: 12px; }

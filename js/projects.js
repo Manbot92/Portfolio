@@ -1175,20 +1175,71 @@ const PROJECTS = {
      protocolo, dónde se aplicó y qué se ve en el tablero. */
   'ciat-cgiar-foresight': {
     folder: 'assets/projects/ciat-cgiar-foresight/',
-    stages: {},
+    stages: {
+      // Versión corta
+      summary: {
+        only: true,
+        cover: { demo: 'ciatTablero', file: 'dashboard.jpg', alt: 'Country profile dashboard',
+          hint: { en: 'Switch between the three countries and pick an indicator to compare it. Illustrative data.', es: 'Cambia entre los tres países y elige un indicador para compararlo. Datos ilustrativos.' } },
+        lead: { en: 'A website and a data dashboard to understand food systems at country level.', es: 'Un sitio web y un tablero de datos para entender los sistemas alimentarios de cada país.' },
+        role: { en: 'UX/UI design · website and dashboard', es: 'Diseño UX/UI · sitio web y tablero' },
+        problemTitle: { en: 'The goal', es: 'El objetivo' },
+        problem: {
+          en: 'Tell the story of the project and what it does, and show public data about the food systems of three pilot countries: Ethiopia, Honduras and Bangladesh. Both the website and the data portal were designed from zero.',
+          es: 'Contar la historia del proyecto y lo que hace, y mostrar datos públicos sobre los sistemas alimentarios de tres países piloto: Etiopía, Honduras y Bangladesh. El sitio web y el portal de datos se diseñaron de cero.'
+        },
+        challenge: {
+          en: 'Show real data in charts in a way that is understandable, dynamic and easy to use.',
+          es: 'Mostrar datos reales en gráficos de una forma entendible, dinámica y fácil de usar.'
+        },
+        cardsTitle: { en: 'The dashboard: from overview to detail', es: 'El tablero: de lo general al detalle' },
+        cards: [
+          { file: 'dato-radar.png', contain: true, title: { en: 'The country at a glance', es: 'El país de un vistazo' }, text: { en: 'A radar chart with the five components of the food system', es: 'Un gráfico de radar con los cinco componentes del sistema alimentario' } },
+          { file: 'dato-componentes.png', contain: true, title: { en: 'A rating per component', es: 'Una valoración por componente' }, text: { en: 'Colour and word, readable without knowing the indicators', es: 'Color y palabra, se entiende sin conocer los indicadores' } },
+          { file: 'dato-indicadores.png', contain: true, title: { en: 'Every indicator, compact', es: 'Cada indicador, compacto' }, text: { en: 'Value, period and change in the same card', es: 'Valor, periodo y cambio en la misma tarjeta' } },
+          { file: 'dato-comparacion.png', contain: true, title: { en: 'Compare to understand', es: 'Comparar para entender' }, text: { en: 'The country next to its neighbours, similar economies and the world', es: 'El país junto a sus vecinos, economías similares y el promedio mundial' } }
+        ],
+        moreTitle: { en: 'The website: telling the story', es: 'El sitio web: contar la historia' },
+        moreCards: [
+          { file: 'web-inicio.jpg', title: { en: 'Home', es: 'Inicio' }, text: { en: 'What the project is, in one line', es: 'Qué es el proyecto, en una frase' } },
+          { file: 'web-metodologia.jpg', title: { en: 'Methodology', es: 'Metodología' }, text: { en: 'How the indicators were chosen', es: 'Cómo se eligieron los indicadores' } },
+          { file: 'web-paises-piloto.jpg', title: { en: 'Pilot countries', es: 'Países piloto' }, text: { en: 'The three countries on a globe', es: 'Los tres países sobre un globo' } }
+        ]
+      }
+    },
     images: [
-      { file: '01-home.jpg',           caption: 'Home' },
-      { file: '02-metodologia.jpg',    caption: 'Methodology' },
-      { file: '03-paises-piloto.jpg',  caption: 'Pilot countries' },
-      { file: '04-dashboard.jpg',      caption: 'Indicators dashboard' },
+      { file: 'web-inicio.jpg', caption: 'Home' },
+      { file: 'web-metodologia.jpg', caption: 'Methodology' },
+      { file: 'web-paises-piloto.jpg', caption: 'Pilot countries' },
+      { file: 'dashboard.jpg', caption: 'Indicators dashboard' }
     ]
   },
 
-  /* El orden sigue el recorrido de compra: entrar, ver el catálogo,
-     entrar a un producto, pagar y facturar. */
   'le-grand-frances-bakery': {
     folder: 'assets/projects/le-grand-frances-bakery/',
-    stages: {},
+    stages: {
+      // Versión corta
+      summary: {
+        only: true,
+        cover: { file: '01-home.jpg', alt: 'Le Grand Francés home page' },
+        lead: { en: 'An online store for a bakery from Cali, designed from scratch.', es: 'Una tienda en línea para una panadería caleña, diseñada de cero.' },
+        role: { en: 'UX/UI design · website', es: 'Diseño UX/UI · sitio web' },
+        problemTitle: { en: 'The goal', es: 'El objetivo' },
+        problem: {
+          en: 'Design a website that shows the bakery\'s products and lets people add them to a list, then place the order and pay.',
+          es: 'Diseñar un sitio web que muestre los productos de la panadería y permita agregarlos a un listado, para después hacer el pedido y pagar.'
+        },
+        challenge: { en: 'Make the path from choosing a bread to paying for it short and clear.', es: 'Que el camino entre elegir un pan y pagarlo fuera corto y claro.' },
+        demo: { name: 'panaderiaFlujo', title: { en: 'Place an order', es: 'Hacer un pedido' } },
+        cardsTitle: { en: 'The purchase journey', es: 'El recorrido de compra' },
+        cards: [
+          { file: '02-productos.jpg', title: { en: 'Catalogue', es: 'Catálogo' }, text: { en: 'Large photos, price in view and filters by category', es: 'Fotos grandes, precio a la vista y filtro por categoría' } },
+          { file: '03-producto.jpg', title: { en: 'Product', es: 'Producto' }, text: { en: 'Delivery time, care tips and seals before adding it', es: 'Tiempo de entrega, recomendaciones y sellos antes de agregarlo' } },
+          { file: '04-payment.jpg', title: { en: 'Order list', es: 'Listado del pedido' }, text: { en: 'Change quantities and see the total', es: 'Cambiar cantidades y ver el total' } },
+          { file: '05-facturacion.jpg', title: { en: 'Billing and payment', es: 'Facturación y pago' }, text: { en: 'Contact and delivery data next to the order summary', es: 'Datos y envío junto al resumen de la compra' } }
+        ]
+      }
+    },
     images: [
       { file: '01-home.jpg',         caption: 'Home' },
       { file: '02-productos.jpg',    caption: 'Product listing' },
@@ -1203,7 +1254,29 @@ const PROJECTS = {
      detalle de una propiedad. */
   'driven-properties-latam': {
     folder: 'assets/projects/driven-properties-latam/',
-    stages: {},
+    stages: {
+      // Versión corta
+      summary: {
+        only: true,
+        cover: { file: '01-destacados.jpg', alt: 'Driven Properties LATAM, featured properties' },
+        lead: { en: 'A real estate website that brings properties in Dubai to Latin American clients.', es: 'El sitio de una inmobiliaria que acerca propiedades en Dubái a clientes de Latinoamérica.' },
+        role: { en: 'UX/UI design · website', es: 'Diseño UX/UI · sitio web' },
+        problemTitle: { en: 'The goal', es: 'El objetivo' },
+        problem: {
+          en: 'Present the real estate available in Dubai to clients in Latin America: new projects and resale homes, plus the service of listing your own property there for sale or rent. The website was designed from scratch.',
+          es: 'Presentar a clientes de Latinoamérica las propiedades disponibles en Dubái: proyectos nuevos y casas usadas, además del servicio de publicar la propia propiedad allí en venta o en alquiler. El sitio se diseñó de cero.'
+        },
+        challenge: { en: 'Help someone far from Dubai get to know the city and its areas before choosing a property.', es: 'Que alguien lejos de Dubái pudiera conocer la ciudad y sus zonas antes de elegir una propiedad.' },
+        demo: { name: 'dubaiFlujo', title: { en: 'Explore a property', es: 'Explorar una propiedad' } },
+        cardsTitle: { en: 'From the city to the property', es: 'De la ciudad a la propiedad' },
+        cards: [
+          { file: '02-conoce-dubai.jpg', title: { en: 'Know the city', es: 'Conocer la ciudad' }, text: { en: 'Safety, lifestyle, language, economy and more, by topic', es: 'Seguridad, estilo de vida, idioma, economía y más, por temas' } },
+          { file: '03-barrio-downtown.jpg', title: { en: 'Area by area', es: 'Zona por zona' }, text: { en: 'A page for each neighbourhood', es: 'Una página para cada barrio' } },
+          { file: '01-destacados.jpg', title: { en: 'Featured of the month', es: 'Destacados del mes' }, text: { en: 'Opportunities up front, in three languages', es: 'Las oportunidades al frente, en tres idiomas' } },
+          { file: '04-proyectos.jpg', title: { en: 'Compare at a glance', es: 'Comparar de un vistazo' }, text: { en: 'Type, area and price range on every card', es: 'Tipo, zona y rango de precio en cada tarjeta' } }
+        ]
+      }
+    },
     images: [
       { file: '01-destacados.jpg',        caption: 'Featured properties' },
       { file: '02-conoce-dubai.jpg',      caption: 'Why Dubai' },

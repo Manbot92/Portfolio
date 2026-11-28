@@ -8,7 +8,7 @@
   if (!window.HTMLDialogElement) return;
 
   // quedan fuera: miniaturas, iconos y las demos que ya responden al toque
-  var EXCLUIDAS = '.pv-mini, .dmf, .dmp, .dmx, .dmt, .dms, .dmr, .dml-pantalla, .pv-bt-hoja, .dm, .dmw, .dmwm';
+  var EXCLUIDAS = '.pv-mini, .dmf, .dmp, .dmx, .dmt, .dms, .dmr, .dml-pantalla, .pv-bt-hoja, .dm, .dmw, .dmwm, .dmci';
   var caja, imagen, marco, disparador;
 
   function sirve(img) {
